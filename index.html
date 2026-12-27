@@ -49,7 +49,7 @@ header.top .wrap{padding-block:9px;display:block}
 .top h1{margin:0;font-size:20px;font-weight:900;color:var(--ink);letter-spacing:.01em}
 .top .today{font-size:12.5px;color:var(--muted);margin-top:1px}
 .tglt{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:9px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
-nav.sub{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:14;background:var(--bg);display:flex;gap:7px;overflow-x:auto;padding:9px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.sub{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--subtop,58px));z-index:14;background:var(--bg);display:flex;gap:7px;overflow-x:auto;padding:9px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);scrollbar-width:none}
 nav.sub::-webkit-scrollbar{display:none}
 nav.sub button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;line-height:1.15}
 nav.sub button small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
@@ -110,6 +110,25 @@ details.ac[open]>summary::after{content:"−"}
 .acbody{padding:0 15px 14px;font-size:15px}
 .acbody p{margin:7px 0}.acbody ul{margin:7px 0;padding-left:20px}.acbody li{margin:5px 0}
 .jp{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0}
+.wd{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.lst{margin:10px 0}
+.lst .g{font-size:11.5px;font-weight:800;color:var(--acc2);letter-spacing:.06em;margin:16px 0 4px}
+.lst .g:first-child{margin-top:4px}
+.lst .it{padding:9px 0;border-top:1px dashed var(--line)}
+.lst .it.first{border-top:0}
+.lst .n{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.lst .n b{font-size:14.5px;color:var(--ink);font-weight:700;line-height:1.35}
+.lst .n i{flex:none;font-style:normal;font-size:13px;font-weight:800;color:var(--maple);white-space:nowrap}
+.lst .m{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.kv{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+.kv tr+tr th,.kv tr+tr td{border-top:1px solid var(--line)}
+.kv th{width:76px;text-align:left;vertical-align:top;padding:8px 10px 8px 0;color:var(--acc2);font-weight:700;white-space:nowrap}
+.kv td{vertical-align:top;padding:8px 0;color:var(--soft);line-height:1.6}
+ul.chk{list-style:none;margin:8px 0;padding:0}
+.bul{margin:8px 0;padding:0;list-style:none}
+.bul li{position:relative;padding:6px 0 6px 15px;font-size:13.5px;color:var(--soft);line-height:1.6;border-top:1px dashed var(--line)}
+.bul li:first-child{border-top:0}
+.bul li:before{content:"";position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .jph{font-weight:800;font-size:15.5px;margin:18px 0 6px;color:var(--acc2)}
 .jp b{font-size:16px}.jp .ro{display:block;color:var(--acc2);font-size:13.5px;margin:1px 0}.jp .zh{display:block;color:var(--soft);font-size:13.5px}
 .step{display:grid;grid-template-columns:26px 1fr;gap:10px;margin:8px 0}
@@ -133,7 +152,7 @@ nav.bottom button[aria-selected="true"]{color:var(--acc)}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="row"><div><h1>九州行動手冊</h1><div class="today" id="today">福岡・小倉　2026/11/13–17</div></div><button class="tglt" id="tgl" type="button">深／淺</button></div></div></header>
+<header class="top"><div class="wrap"><div class="row"><div><h1>九州行動手冊</h1><div class="today" id="today">福岡・小倉　2026/11/13–17</div></div><button class="tglt" id="tgl" type="button">深／淺</button></div></div></header>
 <nav class="sub" id="sub" role="tablist" hidden></nav>
 <main class="wrap" id="main"></main>
 <nav class="bottom" id="bottom" role="tablist"></nav>
@@ -182,110 +201,110 @@ function sectionBanner(key,kicker,title){
 /* ---------- 資料 ---------- */
 const DAYS=[
  {id:"d1",label:"D1",date:"11/13 五",title:"機場 → 小倉 → 買裝備 → 皿倉山夜景",pace:"普通｜走路少（纜車）｜住 小倉 Comfort",items:[
-   {t:"10:00",c:"transit",w:"福岡機場落地，入境、領行李",map:"福岡空港 国際線ターミナル",tel:"092-621-0303",img:"plane"},
-   {t:"10:45",c:"transit",w:"機場→博多（地鐵 ¥260）→ 特急ソニック到小倉（約 45–50 分、¥2,160、自由席，大行李好放），放行李。班次：博多每時 00／20 分發（例 11:00→小倉11:40、12:00→12:40）",img:"sonic"},
-   {t:"12:00",c:"info",w:"小倉駅前快拍：銀河鐵道999 松本零士銅像（鐵郎・梅特爾・哈洛克船長，戶外免費）；站旁あるあるCity＝北九州漫畫博物館＋寶可夢中心（11:00 開、雨天也能躲）",map:"北九州市漫画ミュージアム",img:"kokurasta"},
-   {t:"12:30",c:"castle",w:"午餐＋小倉城（天守・庭園，日落後點燈）",map:"小倉城",img:"kokura"},
-   {t:"14:00",c:"shop",w:"旦過市場短逛（重建中，多數 17:00 收）",map:"旦過市場",img:"tanga"},
-   {t:"14:40",c:"shop",w:"セントシティ（小倉駅）一棟買齊到日本的裝備：行李箱（附近唐吉訶德 ¥11,000–18,000）、保暖外套（UNIQLO 3F 超輕羽絨 ¥6,990／GU 5F ¥4,990）、鞋（ABC-MART 5F）、小物（LOFT 6F）；2F 免費寄放行李。Outlet 不去（同物更貴又沒 UNIQLO／GU，你穿 XL 門市就買得到）",map:"セントシティ 小倉",img:"tanga"},
-   {t:"16:15",c:"transit",w:"小倉→八幡（JR 約 10 分）→ 免費接駁車（平日 16:45 起）上皿倉山；新買的行李箱可帶上山或寄飯店",map:"皿倉山ケーブルカー山麓駅",tel:"093-671-4761",img:"yahata"},
-   {t:"17:16",c:"night",w:"日落・新日本三大夜景（纜車上山末班 19:20）",map:"皿倉山展望台",img:"sarakura2"},
-   {t:"19:30",c:"food",w:"小倉晚餐：竹乃屋 VIERRA小倉（新幹線口側・離飯店最近・平價もつ鍋 1 人前可點・免訂）；太累想簡單就 資さんうどん 24h",map:"竹乃屋 VIERRA小倉",img:"motsunabe"},
+   {t:"10:00",c:"transit",w:"福岡機場落地",d:"入境、領行李",map:"福岡空港 国際線ターミナル",tel:"092-621-0303",img:"plane"},
+   {t:"10:45",c:"transit",w:"機場 → 博多 → 小倉",d:"地鐵 ¥260 → 特急ソニック 約 45–50 分・¥2,160・自由席（大行李好放）<br>班次：博多每時 00／20 分發（例 11:00 → 小倉 11:40）",img:"sonic"},
+   {t:"12:00",c:"info",w:"小倉駅前快拍",d:"銀河鐵道999 松本零士銅像（戶外免費）<br>站旁 あるあるCity：漫畫博物館＋寶可夢中心 ｜ 11:00 開、雨天能躲",map:"北九州市漫画ミュージアム",img:"kokurasta"},
+   {t:"12:30",c:"castle",w:"午餐＋小倉城",d:"天守・庭園 ｜ 日落後點燈",map:"小倉城",img:"kokura"},
+   {t:"14:00",c:"shop",w:"旦過市場短逛",d:"重建中 ｜ 多數 17:00 收",map:"旦過市場",img:"tanga"},
+   {t:"14:40",c:"shop",w:"セントシティ 買齊裝備",d:"行李箱 附近唐吉訶德 ¥11,000–18,000 ｜ 外套 UNIQLO 3F ¥6,990／GU 5F ¥4,990<br>鞋 ABC-MART 5F ｜ 小物・折傘 LOFT 6F ｜ 2F 免費寄放行李<br><b>Outlet 不去</b>（同物更貴又沒 UNIQLO／GU）",map:"セントシティ 小倉",img:"tanga"},
+   {t:"16:15",c:"transit",w:"小倉 → 八幡 → 皿倉山",d:"JR 約 10 分 → <b>免費接駁車 16:45 起</b>（平日）<br>新買的行李箱可帶上山或寄飯店",map:"皿倉山ケーブルカー山麓駅",tel:"093-671-4761",img:"yahata"},
+   {t:"17:16",c:"night",w:"⭐ 日落・新日本三大夜景",d:"纜車上山<b>末班 19:20</b>",map:"皿倉山展望台",img:"sarakura2"},
+   {t:"19:30",c:"food",w:"小倉晚餐 竹乃屋",d:"VIERRA小倉・新幹線口側 ｜ 離飯店最近 ｜ もつ鍋 1 人前可點 ｜ 免訂<br>太累就 資さんうどん 24h",map:"竹乃屋 VIERRA小倉",img:"motsunabe"},
  ]},
  {id:"d2",label:"D2",date:"11/14 六",title:"下關唐戶 → 關門汽船 → 門司港 → 展望室",pace:"普通｜約 4 公里｜住 小倉",items:[
-   {t:"8:00",c:"cafe",w:"小倉飯店免費早餐（6:30 起）",img:"kokurasta"},
-   {t:"9:30",c:"transit",w:"小倉→下關（JR 直通，這段不能刷 IC，買 ¥340 紙票）；約 9:14／9:30／9:41 發、13 分到下關（⚠️11/14 週六改看土休日時刻）",img:"shimosta"},
-   {t:"10:15",c:"food",w:"唐戶市場：週六「活きいき馬關街」壽司市集，海邊木棧道吃",map:"唐戸市場",tel:"083-231-0001",img:"karato"},
-   {t:"11:30",c:"shrine",w:"赤間神宮（朱紅水天門）→ 走回唐戶 1 號棧橋",map:"赤間神宮",tel:"083-231-4138",img:"akama"},
-   {t:"12:15",c:"ferry",w:"關門汽船 唐戶→門司港（約 5 分、¥400、每 20 分一班），看關門海峽",map:"唐戸一号桟橋",img:"ferryboat"},
-   {t:"13:30",c:"food",w:"門司港懷舊區＋燒咖哩（在マリンゲートもじ上岸）",map:"門司港レトロ",img:"yakicurry"},
-   {t:"14:00",c:"info",w:"九州鐵道記念館（¥300，室內）",map:"九州鉄道記念館",tel:"093-331-1065",img:"krhm"},
-   {t:"16:00",c:"night",w:"門司港レトロ展望室（31F、¥600）看海峽日落（去前打電話確認沒時短）",map:"門司港レトロ展望室",tel:"093-321-4151",img:"mojitower"},
-   {t:"19:00",c:"food",w:"JR 回小倉，晚餐燒烤：やき鳥 好起 京町本店（開店即滿，先去看位）",map:"やき鳥 好起 京町本店",img:"yakitori"},
+   {t:"8:00",c:"cafe",w:"飯店免費早餐",d:"6:30 起",img:"kokurasta"},
+   {t:"9:30",c:"transit",w:"小倉 → 下關",d:"JR 直通 ｜ <b>不能刷 IC，買 ¥340 紙票</b> ｜ 9:14／9:30／9:41 發、13 分到<br>⚠️ 11/14 週六改看土休日時刻",img:"shimosta"},
+   {t:"10:15",c:"food",w:"唐戶市場",d:"週六限定「活きいき馬關街」壽司市集 ｜ 海邊木棧道吃",map:"唐戸市場",tel:"083-231-0001",img:"karato"},
+   {t:"11:30",c:"shrine",w:"赤間神宮",d:"朱紅水天門 → 走回唐戶 1 號棧橋",map:"赤間神宮",tel:"083-231-4138",img:"akama"},
+   {t:"12:15",c:"ferry",w:"關門汽船 唐戶 → 門司港",d:"約 5 分 ｜ ¥400 ｜ 每 20 分一班",map:"唐戸一号桟橋",img:"ferryboat"},
+   {t:"13:30",c:"food",w:"門司港懷舊區＋燒咖哩",d:"在マリンゲートもじ上岸",map:"門司港レトロ",img:"yakicurry"},
+   {t:"14:00",c:"info",w:"九州鐵道記念館",d:"¥300 ｜ 室內",map:"九州鉄道記念館",tel:"093-331-1065",img:"krhm"},
+   {t:"16:00",c:"night",w:"門司港レトロ展望室",d:"31F ｜ ¥600 ｜ 看海峽日落 ｜ 去前打電話確認沒時短",map:"門司港レトロ展望室",tel:"093-321-4151",img:"mojitower"},
+   {t:"19:00",c:"food",w:"回小倉 晚餐燒烤",d:"やき鳥 好起 京町本店 ｜ 開店即滿，先去看位",map:"やき鳥 好起 京町本店",img:"yakitori"},
  ]},
  {id:"d3",label:"D3",date:"11/15 日",title:"搬福岡 → 海之中道 → 川端 → 水炊き・百道濱夜景",pace:"普通｜騎車、走路少｜住 福岡 西鉄イン",items:[
-   {t:"8:00",c:"hotel",w:"小倉飯店早餐，退房寄行李",img:"kokurasta"},
-   {t:"9:40",c:"transit",w:"特急ソニック 小倉→博多 → 地鐵中洲川端，西鉄イン福岡寄行李（例 ソニック10号 9:19→博多10:04、12号 9:39→10:27；⚠️11/15 週日改看土休日）",map:"西鉄イン福岡 アクロス福岡前",tel:"092-712-5858",img:"nakasusta"},
-   {t:"10:45",c:"nature",w:"海之中道：博多→香椎換 JR 香椎線→海ノ中道（約 ¥560）",map:"海の中道海浜公園",img:"uminaka"},
-   {t:"11:45",c:"nature",w:"租腳踏車繞園看兩面海＋動物の森（袋鼠・水豚・紅鶴）",img:"flamingo"},
-   {t:"16:30",c:"cafe",w:"回川端放空：商店街、櫛田神社、Chocolate Shop 博多の石畳、找咖啡坐",map:"櫛田神社 福岡",tel:"092-291-2951",img:"kushida"},
-   {t:"18:30",c:"food",w:"晚餐 水炊き：博多華味鳥 中洲本店（飯店同出口 5 分、週日到 22:00・L.O.21:00 早點去、可訂 092-263-0322）或 楽天地（平價）；想看夜景 → 百道濱・福岡塔（開到 22:00、不用搭船、當晚間收尾）",map:"博多華味鳥 中洲本店",tel:"092-263-0322",img:"motsunabe"},
+   {t:"8:00",c:"hotel",w:"飯店早餐、退房",d:"行李先寄放",img:"kokurasta"},
+   {t:"9:40",c:"transit",w:"小倉 → 博多 → 中洲川端",d:"特急ソニック（10号 9:19→博多 10:04／12号 9:39→10:27）→ 西鉄イン福岡寄行李<br>⚠️ 11/15 週日改看土休日",map:"西鉄イン福岡 アクロス福岡前",tel:"092-712-5858",img:"nakasusta"},
+   {t:"10:45",c:"nature",w:"前往海之中道",d:"博多 → 香椎換 JR 香椎線 → 海ノ中道 ｜ 約 ¥560",map:"海の中道海浜公園",img:"uminaka"},
+   {t:"11:45",c:"nature",w:"租腳踏車繞園",d:"看兩面海 ＋ 動物の森（袋鼠・水豚・紅鶴）",img:"flamingo"},
+   {t:"16:30",c:"cafe",w:"回川端放空",d:"商店街、櫛田神社、Chocolate Shop 博多の石畳 ｜ 找咖啡坐",map:"櫛田神社 福岡",tel:"092-291-2951",img:"kushida"},
+   {t:"18:30",c:"food",w:"晚餐 水炊き 華味鳥",d:"中洲本店・飯店同出口 5 分 ｜ 週日到 22:00（L.O.21:00）早點去 ｜ 可訂 092-263-0322<br>省錢改 楽天地 ｜ 想看夜景 → 百道濱・福岡塔（到 22:00、不用搭船）",map:"博多華味鳥 中洲本店",tel:"092-263-0322",img:"motsunabe"},
  ]},
  {id:"d4",label:"D4",date:"11/16 一",title:"太宰府求御守・合格拉麵 → 天神聖誕市集 → 中洲屋台",pace:"普通｜約 7–8 公里｜住 福岡",items:[
-   {t:"9:48",c:"transit",w:"天神→太宰府：觀光列車「旅人」直達 9:48→10:17（或急行太宰府行每時 18／48 分、約 29 分、¥480）；<b>回程一律西鉄二日市轉車</b>。刷 IC 來回約 ¥960／人（散策きっぷ只多省 ¥110、不划算）",map:"西鉄福岡（天神）駅",img:"nishitetsu"},
-   {t:"10:20",c:"shrine",w:"太宰府天滿宮（本殿已恢復正面參拜）、學業御守、天開稻荷社",map:"太宰府天満宮",tel:"092-922-8225",img:"dazaifu2"},
-   {t:"11:30",c:"food",w:"合格拉麵（一蘭 太宰府参道店限定，別跑錯國道的太宰府店）",map:"一蘭 太宰府参道店",tel:"050-1808-2430",img:"ichiran"},
-   {t:"12:15",c:"cafe",w:"甜點：香菓 現擠金絲蒙布朗",map:"香菓 太宰府",tel:"092-923-2881",img:"montblanc"},
-   {t:"13:30",c:"shop",w:"回天神散步：警固神社免費足湯、西通り、新天町、ACROS 階梯花園",map:"アクロス福岡",img:"acros"},
-   {t:"17:00",c:"night",w:"天神聖誕市集三連逛（都在飯店 5–8 分步行圈）：天神中央公園「光のフォレスト」→ 貴賓館前 100 尊聖誕老人 → 市役所前「光のアーチ」；限定馬克杯要點熱飲才有、一晚可收三款。⚠️ 中央公園免費馬戲 11/17 才開、當天沒有",map:"天神中央公園",img:"tenjin"},
-   {t:"19:30",c:"food",w:"晚餐 中洲清流公園屋台（走西大橋過河、離飯店 6–8 分）：挑門口有明碼菜單的攤、現金為主、おでん＋焼きラーメン＋明太子玉子焼；出門前查官方 LINE「FUKUOKA GUIDE」本日營業。甜點走去 夜パフェ EIGHT（到 24:00）",map:"中洲 屋台 清流公園",img:"nakasu"},
+   {t:"9:48",c:"transit",w:"天神 → 太宰府「旅人」直達",d:"9:48 → 10:17 ｜ 或急行每時 18／48 分、約 29 分、¥480<br><b>回程一律西鉄二日市轉車</b> ｜ 刷 IC 來回約 ¥960／人（散策きっぷ只省 ¥110，不划算）",map:"西鉄福岡（天神）駅",img:"nishitetsu"},
+   {t:"10:20",c:"shrine",w:"太宰府天滿宮",d:"本殿已恢復正面參拜 ｜ 學業御守 ｜ 天開稻荷社",map:"太宰府天満宮",tel:"092-922-8225",img:"dazaifu2"},
+   {t:"11:30",c:"food",w:"合格拉麵",d:"一蘭 <b>太宰府参道店</b>限定（別跑錯國道的太宰府店）",map:"一蘭 太宰府参道店",tel:"050-1808-2430",img:"ichiran"},
+   {t:"12:15",c:"cafe",w:"甜點 香菓",d:"現擠金絲蒙布朗",map:"香菓 太宰府",tel:"092-923-2881",img:"montblanc"},
+   {t:"13:30",c:"shop",w:"回天神散步",d:"警固神社免費足湯 ｜ 西通り ｜ 新天町 ｜ ACROS 階梯花園",map:"アクロス福岡",img:"acros"},
+   {t:"17:00",c:"night",w:"天神聖誕市集 三連逛",d:"都在飯店 5–8 分圈：天神中央公園「光のフォレスト」→ 貴賓館前 100 尊聖誕老人 → 市役所前「光のアーチ」<br>限定馬克杯<b>要點熱飲才有</b>，一晚可收三款 ｜ ⚠️ 中央公園馬戲 11/17 才開",map:"天神中央公園",img:"tenjin"},
+   {t:"19:30",c:"food",w:"中洲清流公園 屋台",d:"走西大橋過河 ｜ 離飯店 6–8 分 ｜ 挑門口有明碼菜單的攤 ｜ <b>現金為主</b><br>おでん＋焼きラーメン＋明太子玉子焼 ｜ 出門前查官方 LINE「FUKUOKA GUIDE」<br>甜點走去 夜パフェ EIGHT（到 24:00）",map:"中洲 屋台 清流公園",img:"nakasu"},
  ]},
  {id:"d5",label:"D5",date:"11/17 二",title:"博多老街走馬看花 → 伴手禮 → 機場",pace:"輕鬆｜早上可早可晚",items:[
-   {t:"8:30",c:"hotel",w:"飯店早餐／便利商店，退房，大行李寄飯店櫃台",img:"nakasu"},
-   {t:"9:30",c:"pagoda",w:"博多老街一條線：櫛田神社 → 東長寺（五重塔・大佛）→ 博多千年門 → 聖福寺（看外觀）",map:"東長寺 福岡",tel:"092-291-4459",img:"sennen"},
-   {t:"12:00",c:"shop",w:"博多站午餐（牛舌／烏龍麵）＋伴手禮（マイング、阪急地下）",map:"マイング 博多駅",tel:"092-431-1125",img:"hakatasta"},
-   {t:"14:40",c:"transit",w:"中洲川端 → 福岡空港（地鐵 ¥260）→ <b>福岡空港駅是國內線、要再搭免費接駁車到國際線（約 10 分）</b>，總時間抓 30 分別只算地鐵。國際線 3F：<b>先到 J～M 櫃台前 KIOSK 刷護照退稅（托運前！退稅品隨身）</b>再報到托運。<b>抓起飛前 3 小時到</b>（新制退稅會塞、虎航只能人工櫃台）",map:"福岡空港 国際線ターミナル",img:"bus"},
-   {t:"17:55",c:"transit",w:"IT721 起飛 → 19:35 桃園",img:"plane"},
+   {t:"8:30",c:"hotel",w:"早餐、退房",d:"大行李寄飯店櫃台",img:"nakasu"},
+   {t:"9:30",c:"pagoda",w:"博多老街一條線",d:"櫛田神社 → 東長寺（五重塔・大佛）→ 博多千年門 → 聖福寺（看外觀）",map:"東長寺 福岡",tel:"092-291-4459",img:"sennen"},
+   {t:"12:00",c:"shop",w:"博多站午餐＋伴手禮",d:"牛舌／烏龍麵 ｜ マイング、阪急地下",map:"マイング 博多駅",tel:"092-431-1125",img:"hakatasta"},
+   {t:"14:40",c:"transit",w:"前往機場（抓起飛前 3 小時）",d:"中洲川端 → 福岡空港 地鐵 ¥260<br>🔴 <b>福岡空港駅是國內線</b>，要再搭免費接駁車到國際線（約 10 分）→ 總時間抓 30 分<br>🔴 國際線 3F：<b>先到 J～M 櫃台前 KIOSK 刷護照退稅</b>（托運前！退稅品隨身）再報到",map:"福岡空港 国際線ターミナル",img:"bus"},
+   {t:"17:55",c:"transit",w:"✈️ IT721 起飛",d:"→ 19:35 桃園",img:"plane"},
  ]},
 ];
 
 const RAIN=[
- {id:"d1",date:"11/13 五",img:"riverwalk",text:"<b>皿倉山雨或起霧看不到夜景</b>→改隔天（D2）傍晚補，你還在小倉；或放棄。小倉室內替代：小倉城天守閣（11–3 月 9:00–19:00）、旦過市場（有頂棚）、あるあるCity（小倉站旁，漫畫博物館＋寶可夢中心）、Riverwalk 北九州（全室內商場）。<b>最強＝皿倉山旁的「東田」區（スペースワールド駅）</b>：いのちのたび博物館（恐龍，9:00–17:00）＋THE OUTLETS 暢貨中心（10:00–20:00）＋スペースLABO 科學館，全室內、彼此走 2–5 分，一下雨整個下午耗在這也不膩。"},
- {id:"d2",date:"11/14 六",img:"krhm",text:"下關 海響館（水族館 9:30–17:30、¥2,500、室內）＋唐戶市場有頂棚；門司港 九州鐵道記念館（¥300 室內）／関門海峡ミュージアム／門司港レトロ展望室（去前打 093-321-4151 確認沒時短）。<b>關門汽船小雨照開，風浪大才停</b>→真停了改走海底人行隧道或 JR 繞過去。"},
- {id:"d3",date:"11/15 日",img:"hakatasta",text:"海之中道以戶外騎車為主→雨天改 <b>マリンワールド海の中道</b>（室內水族館 ¥2,500、海豚秀）或直接留市區：福岡アジア美術館（中洲川端站直結、週日開、¥200）＋キャナルシティ（全室內）。晚餐 <b>水炊き（華味鳥 中洲本店）室內不受影響</b>；<b>百道濱・福岡塔夜景戶外、下雨就跳過</b>改逛博多リバレイン（飯店直結）。"},
- {id:"d4",date:"11/16 一",img:"tenjin",text:"<b>這天下雨最麻煩</b>：九州國立博物館、天滿宮宝物殿 週一休；参道有頂棚、本殿露天。大雨建議放棄太宰府（合格拉麵可惜但不值得淋雨爬石階），改天神室內：ONE FUKUOKA／大丸／ソラリア、福岡アジア美術館（週一開）、キャナルシティ。<b>聖誕市集與中洲屋台都是戶外、下雨縮水</b>→晚餐改室內もつ鍋（楽天地 ACROS B2 離飯店 1–2 分／華味鳥）、市集只快速走天神中央公園那場收杯。"},
- {id:"d5",date:"11/17 二",img:"d5",text:"福岡アジア美術館（週二開、川端直結）／川端商店街本身是拱廊／JR 博多城・KITTE・博多デイトス（博多站上蓋全室內，KITTE 9F おおやま 11:00 開可吃もつ鍋）。福岡市科學館週二休別排。"},
+ {id:"d1",date:"11/13 五",img:"riverwalk",text:"<b>皿倉山雨或起霧看不到夜景</b> → 改 D2 傍晚補（你還在小倉），或放棄。<div class='lst'><div class='g'>小倉室內替代</div><div class='it first'><div class='n'><b>小倉城天守閣</b></div><div class='m'>11–3 月 9:00–19:00</div></div><div class='it'><div class='n'><b>旦過市場</b></div><div class='m'>有頂棚</div></div><div class='it'><div class='n'><b>あるあるCity</b></div><div class='m'>小倉站旁 ｜ 漫畫博物館＋寶可夢中心</div></div><div class='it'><div class='n'><b>Riverwalk 北九州</b></div><div class='m'>全室內商場</div></div><div class='g'>★ 最強：東田區（スペースワールド駅）彼此走 2–5 分</div><div class='it first'><div class='n'><b>いのちのたび博物館</b></div><div class='m'>恐龍 ｜ 9:00–17:00</div></div><div class='it'><div class='n'><b>THE OUTLETS 北九州</b></div><div class='m'>10:00–20:00</div></div><div class='it'><div class='n'><b>スペースLABO</b></div><div class='m'>科學館</div></div></div>"},
+ {id:"d2",date:"11/14 六",img:"krhm",text:"<div class='lst'><div class='g'>下關</div><div class='it first'><div class='n'><b>海響館</b><i>¥2,500</i></div><div class='m'>水族館 ｜ 9:30–17:30 ｜ 室內</div></div><div class='it'><div class='n'><b>唐戶市場</b></div><div class='m'>有頂棚</div></div><div class='g'>門司港</div><div class='it first'><div class='n'><b>九州鐵道記念館</b><i>¥300</i></div><div class='m'>室內</div></div><div class='it'><div class='n'><b>関門海峡ミュージアム</b></div><div class='m'>體驗型 ｜ 室內</div></div><div class='it'><div class='n'><b>門司港レトロ展望室</b><i>¥600</i></div><div class='m'>去前打 093-321-4151 確認沒時短</div></div></div><p class='note'><b>關門汽船小雨照開、風浪大才停</b> → 真停了改走海底人行隧道，或 JR 繞過去。</p>"},
+ {id:"d3",date:"11/15 日",img:"hakatasta",text:"海之中道以戶外騎車為主，下雨改這些：<div class='lst'><div class='it first'><div class='n'><b>マリンワールド海の中道</b><i>¥2,500</i></div><div class='m'>室內水族館 ｜ 海豚秀</div></div><div class='it'><div class='n'><b>福岡アジア美術館</b><i>¥200</i></div><div class='m'>中洲川端站直結 ｜ 週日開</div></div><div class='it'><div class='n'><b>キャナルシティ博多</b></div><div class='m'>全室內</div></div><div class='it'><div class='n'><b>博多リバレイン</b></div><div class='m'>飯店直結 ｜ 百道濱夜景下雨就跳過，改逛這</div></div></div><p class='note'>晚餐 <b>水炊き（華味鳥 中洲本店）室內不受影響</b>。</p>"},
+ {id:"d4",date:"11/16 一",img:"tenjin",text:"<b>⚠️ 這天下雨最麻煩</b>：九州國立博物館、天滿宮寶物殿<b>週一休</b>；參道有頂棚、本殿露天。大雨建議放棄太宰府（不值得淋雨爬石階）。<div class='lst'><div class='g'>改天神室內</div><div class='it first'><div class='n'><b>ONE FUKUOKA／大丸／ソラリア</b></div><div class='m'>天神核心，走地下街不淋雨</div></div><div class='it'><div class='n'><b>福岡アジア美術館</b><i>¥200</i></div><div class='m'>週一照開</div></div><div class='it'><div class='n'><b>キャナルシティ博多</b></div><div class='m'>全室內</div></div></div><p class='note'><b>聖誕市集與中洲屋台都是戶外、下雨縮水</b> → 晚餐改室內もつ鍋（楽天地 ACROS B2，離飯店 1–2 分／華味鳥）；市集只快走天神中央公園那場收杯。</p>"},
+ {id:"d5",date:"11/17 二",img:"d5",text:"<div class='lst'><div class='it first'><div class='n'><b>福岡アジア美術館</b><i>¥200</i></div><div class='m'>週二開 ｜ 中洲川端直結</div></div><div class='it'><div class='n'><b>川端商店街</b></div><div class='m'>本身就是拱廊，下雨照逛</div></div><div class='it'><div class='n'><b>JR 博多城・KITTE・博多デイトス</b></div><div class='m'>博多站上蓋全室內 ｜ KITTE 9F おおやま 11:00 開可吃もつ鍋</div></div></div><p class='note'>⚠️ 福岡市科學館<b>週二休</b>，別排。</p>"},
 ];
 
 /* 機動加碼・社群新熱點（出發前官方檔期才定案，行前再更新） */
 const EXTRA=[
  {h:"和布刈公園（D2 候補・關門海峽絕景）",img:"ferryboat",tag:"11/14 候補",map:"和布刈公園 北九州",
-  text:"門司港這天的加碼：<b>關門海峽＋關門橋＋和布刈神社</b>一次看，展望台視野超廣。<b>怎麼去</b>：門司港駅前搭巴士約 <b>10 分</b>到「和布刈公園前」；或搭 <b>潮風号</b>（土日祝運行、你們 11/14 六有開）到終點「関門海峡めかり駅」走過去。<b>不佔固定時段</b>，D2 時間鬆、想多看關門橋就順道。"},
+  text:"<table class='kv'><tr><th>看什麼</th><td><b>關門海峽＋關門橋＋和布刈神社</b>一次看，展望台視野超廣</td></tr><tr><th>怎麼去</th><td>門司港駅前搭巴士約 <b>10 分</b> 到「和布刈公園前」<br>或搭 <b>潮風号</b>（土日祝運行，你們 11/14 六有開）到終點「関門海峡めかり駅」走過去</td></tr><tr><th>時段</th><td>不佔固定時段 ｜ D2 時間鬆、想多看關門橋就順道</td></tr></table>"},
  {h:"十日惠比須神社（博多・招財錢母）",img:"kushida",tag:"⚠️ 隔年要還",map:"十日恵比須神社 福岡",
-  text:"博多區東公園的招財點：<b>惠比須錢（えびす銭）</b>是向神明借的「種錢」。<b>怎麼去</b>：中洲川端搭地鐵箱崎線到「千代県庁口」(2 站)＋走 8 分 ≈ <b>15 分</b>。<b>⚠️ 重點</b>：求了之後若發財，<b>隔年必須帶回加倍奉還、把舊錢還給神社</b>（還願各付 ¥300）→ 要有「明年會再來還」的打算再求。純備案。"},
+  text:"<table class='kv'><tr><th>求什麼</th><td><b>惠比須錢（えびす銭）</b>＝向神明借的「種錢」</td></tr><tr><th>怎麼去</th><td>中洲川端 → 地鐵箱崎線「千代県庁口」2 站 ＋ 走 8 分 ≈ <b>15 分</b></td></tr><tr><th>⚠️ 重點</th><td>發財後<b>隔年必須帶回加倍奉還、把舊錢還給神社</b>（還願各 ¥300）<br>→ 要有「明年會再來還」的打算再求</td></tr></table>"},
  {h:"小倉敞篷巴士（⚠️ 你們這幾天排不進）",img:"kokurasta",tag:"¥2,500",map:"小倉駅新幹線口",tel:"092-734-2727",
-  text:"2 層露天觀光巴士、小倉站新幹線口發車、繁中語音、各約 90 分。<b>官方時刻</b>：門司港線 <b>10:00／16:00</b>、若戶大橋線 <b>13:00／18:45</b>（平日假日同、每日 4 班）。<b>⚠️ 官方 10/20 公告：2026/11/14（六）全車停駛</b>——你們門司港正好是 11/14 → <b>這天坐不到</b>。其他天也卡不進：10:00 你們還沒到小倉、16:00 在皿倉／移動中。想坐只能特地空出某天早上趕 10:00 場，否則當「知道就好」。（官網時刻查自官方 iframe；11/28 起時刻會改，你們已離開不影響。）"},
+  text:"<table class='kv'><tr><th>是什麼</th><td>2 層露天觀光巴士 ｜ 小倉站新幹線口發車 ｜ 繁中語音 ｜ 各約 90 分</td></tr><tr><th>官方時刻</th><td>門司港線 <b>10:00／16:00</b>　｜　若戶大橋線 <b>13:00／18:45</b>（每日 4 班）</td></tr><tr><th>🔴 11/14</th><td>官方公告<b>全車停駛</b>——你們門司港正好是這天</td></tr><tr><th>結論</th><td>其他天也卡不進（10:00 還沒到小倉、16:00 在皿倉）→ 當「知道就好」</td></tr></table>"},
  {h:"一期一食 2026（美食祭・已確定）",img:"tanga",tag:"11/14–15",map:"勝山公園 大芝生広場",
-  text:"<b>官方已定案</b>：北九州美食祭「一期一食 2026」在<b>勝山公園（小倉城旁）</b>，<b>11/14（六）11:00–18:00、11/15（日）10:00–16:00</b>。約 40 攤市內名店（含米其林二星壽司限定菜、燒烏龍、甜點、地酒）＋舞台活動。<b>你們 D2（11/14）整天在小倉周邊、傍晚回小倉 → 晚餐前順路去吃</b>（去年兩天 1.6 萬人、會排隊）。"},
+  text:"<table class='kv'><tr><th>地點</th><td><b>勝山公園</b>（小倉城旁）</td></tr><tr><th>時間</th><td>11/14 六 <b>11:00–18:00</b>　｜　11/15 日 <b>10:00–16:00</b></td></tr><tr><th>內容</th><td>約 40 攤市內名店（米其林二星壽司限定菜、燒烏龍、甜點、地酒）＋舞台</td></tr><tr><th>你們</th><td>D2 傍晚回小倉 → <b>晚餐前順路去吃</b>（去年兩天 1.6 萬人，會排隊）</td></tr></table>"},
  {h:"D2 門司港・在地密技（11/14 這天超值）",img:"ferryboat",tag:"11/14 六",map:"門司港レトロ",tel:"093-321-4151",
-  text:"你們 D2 剛好週六，這些台灣攻略很少寫：<b>①唐戶「活きいき馬関街」</b>週六 10:00–15:00（11/14 有！）行情：河豚壽司 1 貫 ¥100、河豚生魚片 ¥600、河豚湯 ¥400、河豚唐揚 ¥300、一般壽司 1 貫 ¥100–300、海鮮丼 ¥1,000 起，海邊棧道吃。<b>②潮風号</b>復古觀光小火車（土日祝運行、九州鐵道記念館駅⇄関門海峡めかり、約 10 分、¥500）。<b>③ブルーウィングもじ跳ね橋</b>一天開橋 6 次（10:00／11:00／13:00／14:00／15:00／16:00，各約 20 分，音樂響起、橋升到 60 度，免費、門司港駅 3 分）→ 剛好卡你們 13–16 點。<b>④門司港レトロ浪漫灯彩</b>整區點燈（11 月 17:30 起、30 萬球、免費）。"},
+  text:"你們 D2 剛好週六，這幾個台灣攻略很少寫：<div class='lst'><div class='it first'><div class='n'><b>① 唐戶「活きいき馬関街」</b><i>週六 10:00–15:00</i></div><div class='m'>11/14 有！海邊棧道吃</div></div><div class='it'><div class='n'><b>② 潮風号</b><i>¥500</i></div><div class='m'>復古觀光小火車 ｜ 土日祝 ｜ 九州鐵道記念館駅⇄関門海峡めかり ｜ 約 10 分</div></div><div class='it'><div class='n'><b>③ ブルーウィングもじ 跳ね橋</b><i>免費</i></div><div class='m'>門司港駅 3 分 ｜ 一天開橋 6 次、各約 20 分、升到 60 度<br>10:00／11:00／13:00／14:00／15:00／16:00 → <b>剛好卡你們 13–16 點</b></div></div><div class='it'><div class='n'><b>④ 門司港レトロ浪漫灯彩</b><i>免費</i></div><div class='m'>整區點燈 ｜ 11 月 17:30 起 ｜ 30 萬球</div></div></div><table class='kv'><tr><th>馬関街行情</th><td>河豚壽司 1 貫 ¥100 ｜ 河豚生魚片 ¥600 ｜ 河豚湯 ¥400<br>河豚唐揚 ¥300 ｜ 一般壽司 1 貫 ¥100–300 ｜ 海鮮丼 ¥1,000 起</td></tr></table>"},
  {h:"関門海峽燭光夜（D2 11/14 晚上！）",img:"kanmon",tag:"11/14–15",map:"門司港レトロ 親水広場",
-  text:"<b>剛好你們 D2（11/14）晚上！</b>日本最大級燭光祭「関門海峡キャンドルナイト」<b>11/14（六）・15（日）17:30–21:00</b>，約 <b>3 萬盞燭火</b>同時點亮門司港（親水廣場主會場、¥500 入場＋美食攤）與對岸下關唐戶（市民廣場、龜山八幡宮等）。你們看完展望室日落（約 17:16）走出來正好接上燭海；想看兩岸就搭關門連絡船（5 分）過海。<b>可把晚餐燒烤往後挪、或改在門司港吃，留下來看完再回小倉。</b>"},
+  text:"<table class='kv'><tr><th>時間</th><td><b>11/14（六）・15（日）17:30–21:00</b>　← 剛好你們 D2 晚上</td></tr><tr><th>規模</th><td>日本最大級燭光祭 ｜ 約 <b>3 萬盞燭火</b></td></tr><tr><th>會場</th><td>門司港親水廣場（主場・<b>¥500 入場</b>＋美食攤）<br>對岸下關唐戶（市民廣場、龜山八幡宮，免費）</td></tr><tr><th>怎麼接</th><td>看完展望室日落（約 17:16）走出來正好接上<br>想看兩岸就搭關門連絡船過海（5 分）</td></tr><tr><th>建議</th><td>晚餐燒烤往後挪、或改在門司港吃，留下來看完再回小倉</td></tr></table>"},
  {h:"耶誕市集 クリスマスアドベント 2026",img:"nakasu",tag:"免費入場",map:"福博であい橋",
-  text:"福岡冬季風物詩，多數會場 11 月中開跑、你們遇得上：<b>福博であい橋（中洲）11/2 起</b>、<b>天神中央公園 11/12 起</b>、博多站前 11/7、天神市役所西側 11/14、貴賓館前 11/11、大名 11/13、大丸 11/13 起。限定馬克杯含飲料約 ¥1,000–1,500。<b>福岡塔前 11/20、天神免費馬戲「REVERIE」11/17 起 → 你們錯過</b>（11/17 當天 17:55 離境）。"},
+  text:"<table class='kv'><tr><th>遇得上</th><td>福博であい橋（中洲）11/2 起 ｜ <b>天神中央公園 11/12 起</b><br>博多站前 11/7 ｜ 貴賓館前 11/11 ｜ 大名・大丸 11/13 ｜ 天神市役所西側 11/14</td></tr><tr><th>限定杯</th><td>馬克杯含飲料約 ¥1,000–1,500</td></tr><tr><th>❌ 錯過</th><td>福岡塔前 11/20 ｜ 天神免費馬戲 REVERIE 11/17 起（你們當天 17:55 離境）</td></tr></table>"},
  {h:"關門海峽博物館＋門司港展望室",img:"mojitower",tag:"室內",map:"関門海峡ミュージアム",tel:"093-321-4151",
-  text:"D2 門司港這天的室內王牌，下雨直接躲：<b>関門海峡ミュージアム</b>（體驗型、海峽歷史）＋<b>門司港懷舊展望室 31F</b>（¥600 絕景，去前打電話確認沒時短）。兩個都在門司港懷舊區、走路可達。"},
- {h:"在地美食備案・小倉角打ち夜",img:"motsunabe",map:"丸吉酒店 小倉",
-  text:"<b>努努雞</b>（努努鶏）冷吃炸雞翅、邊走邊吃或當伴手禮；<b>水炊き</b>雞白湯鍋（華味鳥、橋本）雨天暖身。<b>小倉在地夜（D1 晚最道地）＝角打ち</b>（站在酒行裡喝）：<b>丸吉酒店</b>（魚町，最有味、日本酒 ¥300 起、16:00 起、<b>只收現金</b>）、<b>角打ち鳥士</b>（雞串 ¥200 起＋燒烏龍、17–23 點）、<b>酒房武蔵</b>（小倉南口 2 分、近 70 年老店）；旦過市場屋台燒烏龍 ¥600–700（13 點前較穩）。新店：びすとろ福助（魚町洋食）、ドン珈琲館（京町老咖啡、一早開墊胃）。"},
- {h:"社群打卡新店（日＋台熱搜）",img:"yakicurry",map:"Giraffe Monochrome 小倉",
-  text:"<b>小倉</b>：Giraffe Monochrome（平和通 2 分，釜燒『火山義大利麵』店員桌邊表演，TikTok 爆紅）、by ROOTH（平和通 4 分，爆漿甜甜圈）、うおism（海鮮壽司新店）。<b>門司港</b>：門司港レトロコミュカフェ（海峽廣場，燒咖哩＋映え甜點）、Princess Pipi（燒咖哩名店，台灣社群熱推）。<b>唐戶（D2 下關）</b>：カモンワーフ甜點（晴王麝香葡萄霜淇淋、杉養蜂園巢蜜霜淇淋）。<b>台灣 Threads／Dcard 必買</b>：福太郎明太子仙貝、PRESS BUTTER SAND 甘王草莓、福砂屋長崎蛋糕、茅乃舍高湯包。"},
- {h:"在地人才知道的味道（小倉B級＋福岡日常）",img:"tanga",map:"だるま堂 井筒屋 小倉",
-  text:"<b>小倉名物</b>：焼きうどん<b>發祥店「だるま堂」</b>（1945 年、鳥町食道街火災後搬到<b>井筒屋本館 6F</b> 續營）、<b>鉄なべ餃子</b>（魚町、鐵鍋直接上桌、40 年+）、<b>ぬか炊き</b>（糠煮青魚）、<b>小倉站月台かしわうどん ¥390</b>（買張入場券就能在月台吃，超在地）。<b>福岡人其實天天吃うどん不是拉麵</b>：大地のうどん（縣民票第 1、名物ごぼ天）、葉隠うどん（博多站南、上班族吃 40 年）。激安拉麵：はかたや 川端店（1976、「とりあえず、はかたや」）、元祖長浜屋（70 年、朝 6 點開）。もつ鍋在地首選：やま中（縣民票第 1、國產牛小腸）。"},
- {h:"在地夜生活・はしご酒（娛樂）",img:"yakitori",map:"鍛冶町 小倉",
-  text:"<b>小倉王道＝魚町吃→鍛冶町喝</b>（徒步、好續攤）：站吧 KOKURA STANDING BAR DDD（低消 ¥500、飲み放題 ¥1,500 起）、Oitoma（10+ 精釀啤酒、平和通 2 分）、Live House 小倉 FUSE（京町）。<b>福岡</b>：天神屋台小金ちゃん（昭和 43 年老舖）、中洲とん吉（一人也好進的隱藏屋台）、立呑 邑久十（西中洲時髦立飲）；<b>Bar Labona 天神</b>（唱歌／飛鏢／桌遊的娛樂吧、22:00–5:00、適合 2 軒目）；<b>せいもん払い</b>（中洲、在地人帶客必選海鮮居酒屋、活き造り／ゴマサバ、¥6,000–8,000）。天神・中洲川端・博多三大飲み屋街很近，可跨區續攤。"},
- {h:"火鍋名店（もつ鍋・水炊き・查證版）",img:"motsunabe",map:"もつ鍋 田しゅう 小倉店",
-  text:"全熟鍋物、你們最對口（不吃生食也全程安心）。<b>【小倉・D1/D2】</b>①<b>竹乃屋 VIERRA小倉 2F</b>（新幹線口側、<b>離飯店最近</b>、もつ鍋 1 人前可點、約 ¥2,500、11–23 無休、免訂；避開菜單上的寿司生食）②<b>もつ鍋 田しゅう 小倉店</b>（魚町・名店、もつ鍋 ¥1,903 起、17:00–24:00 無休、<b>建議訂位</b>）③<b>水炊き うちょうてん</b>（鍛冶町、10 小時雞白湯、<b>不定休先電話 093-521-8228</b>）④<b>おおやま アミュ小倉</b>（車站直結最方便、單點もつ鍋即可、<b>別點含馬刺し（生馬肉）的満喫セット</b>）。<b>【福岡・D3】</b>①<b>博多華味鳥 中洲本店</b>（<b>飯店同出口徒步 5 分、最近的水炊き名店</b>、¥4,500 起、週日到 22:00・L.O.21:00 早點去、<b>可訂 092-263-0322</b>）②<b>おおやま 本店</b>（もつ鍋 ¥2,398、週日到 23:00、可訂 092-262-8136）③<b>元祖もつ鍋 楽天地 天神本店</b>（アクロス福岡 B2F・近飯店、<b>平價 ¥1,771</b>、11–22、免訂）。<b>要先訂的只有 田しゅう、華味鳥。</b>"},
- {h:"甜點・パフェ（在地名物・查證版）",img:"montblanc",map:"シロヤベーカリー 小倉",
-  text:"<b>【小倉・D1/D2】</b>①<b>シロヤベーカリー</b>（★在地名物サニーパン・オムレット <b>¥50</b>、車站徒步 2 分、便宜必試、售完提早收要早去）②<b>辻利茶舗 京町本店</b>（★大正 12 年茶舖、抹茶＋ぜんざい ~¥620、<b>週五六到 19:00</b> 剛好你們在）③<b>湖月堂 喫茶去</b>（★明治老舖、栗饅頭・白玉ぜんざい、11–20、<b>僅 1/1 休</b>兩晚都開）④<b>つる平 アミュ小倉</b>（小倉名物ぽんつく ¥173、車站直結順手買）。<b>【福岡・D3/D4】</b>①<b>鈴懸 本店</b>（★福岡代表和菓子、本店限定すずのパフェ、<b>飯店徒步 4 分</b>、週日有開但<b>甜點 L.O.18:30</b> 要早）②<b>川端ぜんざい広場</b>（★古早味紅豆湯 ¥450、<b>只金土日・11/16 週一休</b>）。<b>宵夜聖代（到很晚、週日週一都開）</b>：<b>夜パフェ ∞EIGHT</b>（春吉、到 24:00、<b>D4 屋台後走過去剛好</b>）、<b>大名パフェ フルーツプラネット</b>（到 0:30、週三休、あまおう草莓聖代）。"},
- {h:"四晚晚餐＋甜點排法（查證總表）",img:"motsunabe",tag:"吃的整合",
-  text:"<b>D1 五・小倉</b>：晚餐 竹乃屋（近飯店・平價もつ鍋・免訂）→ 甜點 シロヤ サニーパン／辻利抹茶。<b>D2 六・小倉</b>：晚餐 田しゅう名店もつ鍋（先訂）或 うちょうてん水炊き → 甜點 湖月堂。<b>D3 日・福岡</b>：晚餐 華味鳥水炊き（最近・先訂）或 楽天地（省錢）→ 甜點 鈴懸パフェ（早）／川端ぜんざい（白天）。<b>D4 一・福岡</b>：晚餐 中洲屋台 → 甜點 夜パフェ EIGHT（屋台後走過去、到 24:00）。<b>🔴 只有 田しゅう（D2）、華味鳥（D3）要先訂位</b>，其餘免訂。"},
- {h:"燒烤名店（焼き鳥・焼肉・小倉）",img:"yakitori",map:"鳥松 本店 小倉",
-  text:"<b>小倉焼き鳥</b>（你們 D2 晚餐區）：鳥松 本店（鍛冶町、無人不知、つくね ¥200、要預約）、美好野（名物片身揚げ ¥1,000、難訂）、朝比奈（IG DM 預約、おまかせ ¥8,800）；<b>高 CP</b>：ごちや大ホール（小倉站 3 分、焼き鳥＋鐵板餃子、晚餐 ~¥2,000、有吃到飽）、炭焼小屋。<b>焼肉</b>：寿苑（平和通 1 分、國產和牛、小店 6 席）、悪徳屋（上質便宜 ~¥3,000）、カルビ堂龍（旦過、一人焼肉 OK）。"},
- {h:"在地藥妝・折扣店（比觀光店便宜）",img:"subway",map:"ルミエール 小倉駅前店",
-  text:"<b>九州在地便宜連鎖</b>：<b>ドラッグコスモス</b>（九州發祥、福岡 200+ 店、每天最便宜、食品日用品比超市便宜 10–20%，但<b>只收現金、沒點數沒折價券、多數不做免稅</b>→適合現金爆買零食／めんべい）；<b>トライアル</b>（福岡發祥量販、小倉西港／石田店 24h）；<b>ルミエール</b>（折扣超市、<b>小倉駅前アイム B1 超順路</b>、10–20 點）；<b>MrMax</b>（北九州發祥量販、小倉北店 8–23）。<b>怎麼選</b>：想「免稅＋App 折價券」去唐吉訶德；想「純便宜買零食伴手禮」用現金去コスモス。"},
- {h:"在地人真的買的伴手禮",img:"hakatasta",map:"博多阪急 デパ地下",
-  text:"<b>明太子</b>在地 No.1＝<b>島本</b>（福岡限定、他縣幾乎買不到、國產手工）；自家吃想省就<b>超市買切れ子／バラ子</b>（碎形最 CP）；<b>めんツナかんかん</b>（ふくや、明太子鮪魚罐、好攜帶）。<b>點心</b>：博多通りもん（明月堂、No.1 奶油餡）、めんべい（福太郎，<b>超市／藥妝也有、比伴手禮店便宜</b>）、AMANBERRY（あまおう洋菓子、2026 票選第 1）、稚加榮 明太子起司三明治。<b>在地才知道</b>：超市有甘口醬油、八女茶、在地麵包，觀光伴手禮區找不到。"},
- {h:"天神大名・古着＆在地逛法",img:"tenjin",map:"新天町 天神",
-  text:"<b>二手衣聖地（愛拍照必逛）</b>：大名（美式 vintage、倉庫型）、今泉（歐系／個性派、路地裏挖一點物）。<b>在地商店街</b>：新天町（1946 年、昭和復古、約 100 店）。<b>昼飲み聖地</b>：角屋（天神新天町旁老舖立飲、11 點開、¥1,000 有大瓶啤酒＋芝麻豆腐＋炸竹筴魚）。<b>和菓子老舖</b>：駒屋（大名、昭和 6 年、名物豆大福）。品牌位置：UNIQLO／GU 在ミーナ天神、無印在 AEON Shoppers 天神 2F、唐吉訶德在今泉＋大名各一。"},
+  text:"D2 門司港這天的室內王牌，下雨直接躲。<div class='lst'><div class='it first'><div class='n'><b>関門海峡ミュージアム</b></div><div class='m'>體驗型 ｜ 海峽歷史</div></div><div class='it'><div class='n'><b>門司港懷舊展望室 31F</b><i>¥600</i></div><div class='m'>絕景 ｜ 去前打 093-321-4151 確認沒時短</div></div></div><p class='note'>兩個都在門司港懷舊區，走路可達。</p>"},
+ {sec:"eat",h:"在地美食備案・小倉角打ち夜",img:"motsunabe",map:"丸吉酒店 小倉",
+  text:"<div class='lst'><div class='g'>角打ち · 站在酒行裡喝（D1 晚最道地）</div><div class='it first'><div class='n'><b>丸吉酒店</b><i>日本酒 ¥300 起</i></div><div class='m'>魚町・最有味 ｜ 16:00 起 ｜ <b>只收現金</b></div></div><div class='it'><div class='n'><b>角打ち鳥士</b><i>雞串 ¥200 起</i></div><div class='m'>＋燒烏龍 ｜ 17–23 點</div></div><div class='it'><div class='n'><b>酒房武蔵</b></div><div class='m'>小倉南口 2 分 ｜ 近 70 年老店</div></div><div class='g'>順道吃</div><div class='it first'><div class='n'><b>旦過市場 屋台燒烏龍</b><i>¥600–700</i></div><div class='m'>13 點前較穩</div></div><div class='it'><div class='n'><b>努努雞</b></div><div class='m'>冷吃炸雞翅 ｜ 邊走邊吃或當伴手禮</div></div><div class='it'><div class='n'><b>びすとろ福助</b></div><div class='m'>魚町・洋食 ｜ 新店</div></div><div class='it'><div class='n'><b>ドン珈琲館</b></div><div class='m'>京町老咖啡 ｜ 一早開，墊胃</div></div></div>"},
+ {sec:"eat",h:"社群打卡新店（日＋台熱搜）",img:"yakicurry",map:"Giraffe Monochrome 小倉",
+  text:"<div class='lst'><div class='g'>小倉</div><div class='it first'><div class='n'><b>Giraffe Monochrome</b></div><div class='m'>平和通 2 分 ｜ 釜燒火山義大利麵・桌邊表演 ｜ TikTok 爆紅</div></div><div class='it'><div class='n'><b>by ROOTH</b></div><div class='m'>平和通 4 分 ｜ 爆漿甜甜圈</div></div><div class='it'><div class='n'><b>うおism</b></div><div class='m'>海鮮壽司新店</div></div><div class='g'>門司港 · 唐戶</div><div class='it first'><div class='n'><b>門司港レトロコミュカフェ</b></div><div class='m'>海峽廣場 ｜ 燒咖哩＋映え甜點</div></div><div class='it'><div class='n'><b>Princess Pipi</b></div><div class='m'>燒咖哩名店 ｜ 台灣社群熱推</div></div><div class='it'><div class='n'><b>カモンワーフ甜點</b></div><div class='m'>D2 下關 ｜ 晴王葡萄霜淇淋・巢蜜霜淇淋</div></div><div class='g'>台灣 Threads／Dcard 必買</div><div class='it first'><div class='n'><b>福太郎 明太子仙貝</b></div><div class='m'>超市藥妝也有，比伴手禮店便宜</div></div><div class='it'><div class='n'><b>PRESS BUTTER SAND</b></div><div class='m'>甘王草莓口味</div></div><div class='it'><div class='n'><b>福砂屋 長崎蛋糕</b></div><div class='m'></div></div><div class='it'><div class='n'><b>茅乃舍 高湯包</b></div><div class='m'></div></div></div>"},
+ {sec:"eat",h:"在地人才知道的味道（小倉B級＋福岡日常）",img:"tanga",map:"だるま堂 井筒屋 小倉",
+  text:"<div class='lst'><div class='g'>小倉名物</div><div class='it first'><div class='n'><b>だるま堂</b></div><div class='m'>焼きうどん<b>發祥店</b>（1945）｜ 現在在井筒屋本館 6F</div></div><div class='it'><div class='n'><b>鉄なべ餃子</b></div><div class='m'>魚町 ｜ 鐵鍋直接上桌 ｜ 40 年+</div></div><div class='it'><div class='n'><b>小倉站月台 かしわうどん</b><i>¥390</i></div><div class='m'>買張入場券就能在月台吃，超在地</div></div><div class='it'><div class='n'><b>ぬか炊き</b></div><div class='m'>糠煮青魚 ｜ 旦過市場</div></div><div class='g'>福岡日常（他們天天吃うどん不是拉麵）</div><div class='it first'><div class='n'><b>大地のうどん</b></div><div class='m'>縣民票第 1 ｜ 名物ごぼ天</div></div><div class='it'><div class='n'><b>葉隠うどん</b></div><div class='m'>博多站南 ｜ 上班族吃 40 年</div></div><div class='it'><div class='n'><b>はかたや 川端店</b></div><div class='m'>1976 ｜ 激安拉麵</div></div><div class='it'><div class='n'><b>元祖長浜屋</b></div><div class='m'>70 年 ｜ 早上 6 點開</div></div><div class='it'><div class='n'><b>やま中</b></div><div class='m'>もつ鍋縣民票第 1 ｜ 國產牛小腸</div></div></div>"},
+ {sec:"eat",h:"在地夜生活・はしご酒（娛樂）",img:"yakitori",map:"鍛冶町 小倉",
+  text:"<div class='lst'><div class='g'>小倉 · 魚町吃 → 鍛冶町喝（徒步好續攤）</div><div class='it first'><div class='n'><b>KOKURA STANDING BAR DDD</b><i>低消 ¥500</i></div><div class='m'>站吧 ｜ 飲み放題 ¥1,500 起</div></div><div class='it'><div class='n'><b>Oitoma</b></div><div class='m'>平和通 2 分 ｜ 10+ 款精釀啤酒</div></div><div class='it'><div class='n'><b>Live House 小倉 FUSE</b></div><div class='m'>京町</div></div><div class='g'>福岡</div><div class='it first'><div class='n'><b>屋台 小金ちゃん</b></div><div class='m'>天神 ｜ 昭和 43 年老舖</div></div><div class='it'><div class='n'><b>中洲 とん吉</b></div><div class='m'>一人也好進的隱藏屋台</div></div><div class='it'><div class='n'><b>立呑 邑久十</b></div><div class='m'>西中洲 ｜ 時髦立飲</div></div><div class='it'><div class='n'><b>Bar Labona 天神</b></div><div class='m'>唱歌／飛鏢／桌遊 ｜ 22:00–05:00 ｜ 適合 2 軒目</div></div><div class='it'><div class='n'><b>せいもん払い</b><i>¥6,000–8,000</i></div><div class='m'>中洲 ｜ 在地人帶客必選海鮮居酒屋</div></div></div><p class='note'>天神・中洲川端・博多三大飲み屋街很近，可跨區續攤。</p>"},
+ {sec:"eat",h:"火鍋名店（もつ鍋・水炊き・查證版）",img:"motsunabe",map:"もつ鍋 田しゅう 小倉店",
+  text:"<div class='lst'><div class='g'>小倉 · D1 / D2</div><div class='it first'><div class='n'><b>竹乃屋 VIERRA小倉 2F</b><i>約 ¥2,500</i></div><div class='m'>新幹線口側・離飯店最近 ｜ 11–23 無休 ｜ 免訂 ｜ もつ鍋 1 人前可點</div></div><div class='it'><div class='n'><b>もつ鍋 田しゅう 小倉店</b><i>¥1,903 起</i></div><div class='m'>魚町・名店 ｜ 17:00–24:00 無休 ｜ <b>建議訂位</b></div></div><div class='it'><div class='n'><b>水炊き うちょうてん</b></div><div class='m'>鍛冶町・10 小時雞白湯 ｜ <b>不定休，先電 093-521-8228</b></div></div><div class='it'><div class='n'><b>おおやま アミュ小倉</b><i>¥3,000–4,000</i></div><div class='m'>車站直結最方便 ｜ 單點もつ鍋即可 ｜ <b>別點含馬刺し的満喫セット</b></div></div><div class='g'>福岡 · D3</div><div class='it first'><div class='n'><b>博多華味鳥 中洲本店</b><i>¥4,500 起</i></div><div class='m'>飯店同出口 5 分・最近的水炊き ｜ 週日到 22:00（L.O.21:00）｜ 可訂 092-263-0322</div></div><div class='it'><div class='n'><b>おおやま 本店</b><i>¥2,398</i></div><div class='m'>店屋町 ｜ 週日到 23:00 ｜ 可訂 092-262-8136</div></div><div class='it'><div class='n'><b>元祖もつ鍋 楽天地 天神本店</b><i>¥1,771</i></div><div class='m'>アクロス福岡 B2F・近飯店 ｜ 11–22 ｜ 免訂</div></div></div><p class='note'>全熟鍋物，不吃生食也安心。<b>只有 田しゅう、華味鳥 要先訂位。</b></p>"},
+ {sec:"eat",h:"甜點・パフェ（在地名物・查證版）",img:"montblanc",map:"シロヤベーカリー 小倉",
+  text:"<div class='lst'><div class='g'>小倉 · D1 / D2</div><div class='it first'><div class='n'><b>シロヤベーカリー</b><i>¥50</i></div><div class='m'>★在地名物サニーパン・オムレット ｜ 車站 2 分 ｜ 售完提早收，要早去</div></div><div class='it'><div class='n'><b>辻利茶舗 京町本店</b><i>約 ¥620</i></div><div class='m'>★大正 12 年茶舖・抹茶＋ぜんざい ｜ <b>週五六到 19:00</b></div></div><div class='it'><div class='n'><b>湖月堂 喫茶去</b></div><div class='m'>★明治老舖・栗饅頭、白玉ぜんざい ｜ 11–20 ｜ <b>僅 1/1 休</b></div></div><div class='it'><div class='n'><b>つる平 アミュ小倉</b><i>¥173</i></div><div class='m'>小倉名物ぽんつく ｜ 車站直結，順手買</div></div><div class='g'>福岡 · D3 / D4</div><div class='it first'><div class='n'><b>鈴懸 本店</b></div><div class='m'>★福岡代表和菓子・本店限定すずのパフェ ｜ 飯店 4 分 ｜ <b>甜點 L.O.18:30</b></div></div><div class='it'><div class='n'><b>川端ぜんざい広場</b><i>¥450</i></div><div class='m'>★古早味紅豆湯 ｜ <b>只金土日・11/16 週一休</b></div></div><div class='g'>宵夜聖代 · 週日週一都開</div><div class='it first'><div class='n'><b>夜パフェ ∞EIGHT</b></div><div class='m'>春吉 ｜ 到 24:00 ｜ <b>D4 屋台後走過去剛好</b></div></div><div class='it'><div class='n'><b>大名パフェ フルーツプラネット</b></div><div class='m'>到 0:30 ｜ 週三休 ｜ あまおう草莓聖代</div></div></div>"},
+ {sec:"eat",h:"四晚晚餐＋甜點排法（查證總表）",img:"motsunabe",tag:"吃的整合",
+  text:"<table class='kv'><tr><th>D1 五</th><td>晚餐 <b>竹乃屋</b>（免訂）→ 甜點 シロヤ／辻利</td></tr><tr><th>D2 六</th><td>晚餐 <b>田しゅう</b>（<b>先訂</b>）或 うちょうてん → 甜點 湖月堂</td></tr><tr><th>D3 日</th><td>晚餐 <b>華味鳥</b>（<b>先訂</b>）或 楽天地 → 甜點 鈴懸</td></tr><tr><th>D4 一</th><td>晚餐 <b>中洲屋台</b> → 甜點 夜パフェ EIGHT（到 24:00）</td></tr></table><p class='note'>🔴 只有 <b>田しゅう（D2）、華味鳥（D3）</b> 要先訂位，其餘免訂。</p>"},
+ {sec:"eat",h:"燒烤名店（焼き鳥・焼肉・小倉）",img:"yakitori",map:"鳥松 本店 小倉",
+  text:"<div class='lst'><div class='g'>小倉 焼き鳥（D2 晚餐區）</div><div class='it first'><div class='n'><b>鳥松 本店</b><i>つくね ¥200</i></div><div class='m'>鍛冶町 ｜ 無人不知 ｜ <b>要預約</b></div></div><div class='it'><div class='n'><b>美好野</b><i>片身揚げ ¥1,000</i></div><div class='m'>名物 ｜ 難訂</div></div><div class='it'><div class='n'><b>朝比奈</b><i>おまかせ ¥8,800</i></div><div class='m'>IG DM 預約</div></div><div class='it'><div class='n'><b>ごちや大ホール</b><i>約 ¥2,000</i></div><div class='m'>小倉站 3 分 ｜ 焼き鳥＋鐵板餃子 ｜ 有吃到飽</div></div><div class='g'>焼肉</div><div class='it first'><div class='n'><b>寿苑</b></div><div class='m'>平和通 1 分 ｜ 國產和牛 ｜ 小店 6 席</div></div><div class='it'><div class='n'><b>悪徳屋</b><i>約 ¥3,000</i></div><div class='m'>上質便宜</div></div><div class='it'><div class='n'><b>カルビ堂龍</b></div><div class='m'>旦過 ｜ 一人焼肉 OK</div></div></div>"},
+ {sec:"eat",h:"在地藥妝・折扣店（比觀光店便宜）",img:"subway",map:"ルミエール 小倉駅前店",
+  text:"<div class='lst'><div class='it first'><div class='n'><b>ドラッグコスモス</b><i>最便宜</i></div><div class='m'>九州發祥・福岡 200+ 店 ｜ 比超市便宜 10–20%<br><b>只收現金、不做免稅</b></div></div><div class='it'><div class='n'><b>ルミエール</b></div><div class='m'>折扣超市 ｜ <b>小倉駅前アイム B1，超順路</b> ｜ 10–20 點</div></div><div class='it'><div class='n'><b>トライアル</b></div><div class='m'>福岡發祥量販 ｜ 小倉西港／石田店 24h</div></div><div class='it'><div class='n'><b>MrMax</b></div><div class='m'>北九州發祥量販 ｜ 小倉北店 8–23</div></div></div><table class='kv'><tr><th>要免稅</th><td>去<b>唐吉訶德</b>（App 折價券可疊）</td></tr><tr><th>要純便宜</th><td>帶現金去<b>コスモス</b>買零食／めんべい</td></tr></table>"},
+ {sec:"eat",h:"在地人真的買的伴手禮",img:"hakatasta",map:"博多阪急 デパ地下",
+  text:"<div class='lst'><div class='g'>明太子</div><div class='it first'><div class='n'><b>島本</b></div><div class='m'>★在地 No.1 ｜ 福岡限定、他縣幾乎買不到 ｜ 國產手工</div></div><div class='it'><div class='n'><b>超市 切れ子／バラ子</b><i>最省</i></div><div class='m'>碎形，自家吃最 CP</div></div><div class='it'><div class='n'><b>めんツナかんかん</b></div><div class='m'>ふくや ｜ 明太子鮪魚罐 ｜ 好攜帶</div></div><div class='g'>點心</div><div class='it first'><div class='n'><b>博多通りもん</b></div><div class='m'>明月堂 ｜ No.1 奶油餡</div></div><div class='it'><div class='n'><b>めんべい</b></div><div class='m'>福太郎 ｜ <b>超市藥妝也有，比伴手禮店便宜</b></div></div><div class='it'><div class='n'><b>AMANBERRY</b></div><div class='m'>あまおう洋菓子 ｜ 2026 票選第 1</div></div><div class='it'><div class='n'><b>稚加榮</b></div><div class='m'>明太子起司三明治</div></div></div><p class='note'><b>在地才知道</b>：超市有甘口醬油、八女茶、在地麵包，觀光伴手禮區找不到。</p>"},
+ {sec:"eat",h:"天神大名・古着＆在地逛法",img:"tenjin",map:"新天町 天神",
+  text:"<div class='lst'><div class='g'>二手衣聖地（愛拍照必逛）</div><div class='it first'><div class='n'><b>大名</b></div><div class='m'>美式 vintage ｜ 倉庫型</div></div><div class='it'><div class='n'><b>今泉</b></div><div class='m'>歐系／個性派 ｜ 路地裏挖一點物</div></div><div class='g'>在地</div><div class='it first'><div class='n'><b>新天町</b></div><div class='m'>1946 年 ｜ 昭和復古商店街 ｜ 約 100 店</div></div><div class='it'><div class='n'><b>角屋</b><i>約 ¥1,000</i></div><div class='m'>新天町旁老舖立飲 ｜ 11 點開 ｜ 大瓶啤酒＋芝麻豆腐＋炸竹筴魚</div></div><div class='it'><div class='n'><b>駒屋</b></div><div class='m'>大名 ｜ 昭和 6 年和菓子 ｜ 名物豆大福</div></div></div><table class='kv'><tr><th>UNIQLO／GU</th><td>ミーナ天神</td></tr><tr><th>無印</th><td>AEON Shoppers 天神 2F</td></tr><tr><th>唐吉訶德</th><td>今泉、大名各一</td></tr></table>"},
  {h:"D3 海之中道・實用數字",img:"uminaka",tag:"11/15 日",map:"海の中道海浜公園",
-  text:"11 月開園 <b>9:30–17:00</b>（閉園前 30 分停止入園）。入園料 <b>大人 ¥450</b>（中學生以下免費、65 歲以上 ¥210）。<b>租腳踏車</b>（園內）大人 3 小時 ¥500／一日 ¥700，約 1,600 台、12 公里車道、閉園前 30 分還車。<b>動物の森</b>（袋鼠・水豚・紅鶴）含在入園料，ふれあい動物舎 <b>10:30–15:00</b>（12:00–13:10 休息，想摸動物抓這時段）。"},
+  text:"<table class='kv'><tr><th>開園</th><td>11 月 <b>9:30–17:00</b>（閉園前 30 分停止入園）</td></tr><tr><th>入園料</th><td>大人 <b>¥450</b> ｜ 中學生以下免費 ｜ 65 歲以上 ¥210</td></tr><tr><th>租腳踏車</th><td>3 小時 ¥500 ／ 一日 ¥700 ｜ 約 1,600 台 ｜ 12 公里車道<br>閉園前 30 分還車</td></tr><tr><th>動物の森</th><td>含在入園料（袋鼠・水豚・紅鶴）<br>ふれあい動物舎 <b>10:30–15:00</b>（12:00–13:10 休息）</td></tr></table>"},
  {h:"11 月限定・檔期現況（10/31 查）",img:"kokura",
-  text:"<b>✅ 遇得上</b>：一期一食 11/14–15、<b>関門海峽燭光夜 11/14–15（D2 晚）</b>、耶誕市集（多數 11 月中開）、門司港浪漫灯彩（整冬）、うみなか＊はなまつり（<b>D3 11/15 最後一天</b>，秋玫瑰/大理花還開、大波斯菊恐過盛）。<b>❌ 差一步錯過</b>：小倉城竹あかり（11/3 結束）、皿倉山斜面イルミ（12/12 才開）、博多千年煌夜點燈（11/3 結束）、KOKURA Christmas Market／福岡塔前耶誕（11/20）、北九州グランマーケット（11/20–23）、天神馬戲 REVERIE（11/17 離境）、<b>太宰府竈門神社紅葉點燈（已公布 11/21–12/6、比你們晚）</b>。<b>🎟️ 想參加再查</b>：大相撲九州場所 11/8–22（福岡國際中心，之前查已完售，要看只能一早排當日券）、手づくり市場 11/14–15（小倉 北九州メッセ 手作市集）。<b>❓ 小倉點燈 2026</b>：官方仍未發表（去年 11/21–2/15、55 萬球）→ 比照往年、你們 11/17 離開前應該還沒點。"},
+  text:"<div class='lst'><div class='g'>✅ 遇得上</div><div class='it first'><div class='n'><b>一期一食</b><i>11/14–15</i></div><div class='m'>勝山公園</div></div><div class='it'><div class='n'><b>関門海峽燭光夜</b><i>11/14–15</i></div><div class='m'>D2 晚上</div></div><div class='it'><div class='n'><b>耶誕市集</b><i>11 月中起</i></div><div class='m'>多數會場</div></div><div class='it'><div class='n'><b>門司港浪漫灯彩</b><i>整冬</i></div><div class='m'></div></div><div class='it'><div class='n'><b>うみなか＊はなまつり</b><i>D3 11/15 最後一天</i></div><div class='m'>秋玫瑰／大理花還開</div></div><div class='g'>❌ 差一步錯過</div><div class='it first'><div class='n'><b>小倉城竹あかり</b><i>11/3 結束</i></div><div class='m'></div></div><div class='it'><div class='n'><b>博多千年煌夜點燈</b><i>11/3 結束</i></div><div class='m'></div></div><div class='it'><div class='n'><b>KOKURA Christmas Market／福岡塔前</b><i>11/20 才開</i></div><div class='m'></div></div><div class='it'><div class='n'><b>北九州グランマーケット</b><i>11/20–23</i></div><div class='m'></div></div><div class='it'><div class='n'><b>天神馬戲 REVERIE</b><i>11/17 起</i></div><div class='m'>你們當天離境</div></div><div class='it'><div class='n'><b>皿倉山斜面イルミ</b><i>12/12 才開</i></div><div class='m'></div></div><div class='it'><div class='n'><b>太宰府竈門神社紅葉點燈</b><i>11/21–12/6</i></div><div class='m'>比你們晚</div></div><div class='g'>🎟️ 想參加再查</div><div class='it first'><div class='n'><b>大相撲九州場所</b><i>11/8–22</i></div><div class='m'>福岡國際中心 ｜ 已完售，只能一早排當日券</div></div><div class='it'><div class='n'><b>手づくり市場</b><i>11/14–15</i></div><div class='m'>小倉 北九州メッセ</div></div><div class='g'>❓ 未公布</div><div class='it first'><div class='n'><b>小倉點燈 2026</b></div><div class='m'>官方未發表（去年 11/21–2/15、55 萬球）→ 你們 11/17 離開前應該還沒點</div></div></div>"},
 ];
 
 const PLAY=[
  {h:"購物地點",cat:"shop",img:"hakatasta",items:[
-  {nm:"セントシティ 小倉（D1 到站先買裝備）",nt:"一棟買齊到日本的裝備：UNIQLO 3F 超輕羽絨 ¥6,990／GU 5F パデッド ¥4,990／ABC-MART 5F 鞋／LOFT 6F 小物；行李箱到附近唐吉訶德 ¥11,000–18,000；2F 免費寄放行李到入住。Outlet 不去（同物更貴又沒 UNIQLO／GU）",map:"セントシティ 小倉",img:"tanga"},
+  {nm:"セントシティ 小倉（D1 到站先買裝備）",nt:"一棟買齊到日本的裝備。<ul class='bul'><li><b>UNIQLO 3F</b>　超輕羽絨 ¥6,990</li><li><b>GU 5F</b>　パデッド ¥4,990</li><li><b>ABC-MART 5F</b>　鞋</li><li><b>LOFT 6F</b>　小物・折傘</li><li><b>行李箱</b>　附近唐吉訶德 ¥11,000–18,000</li><li><b>2F</b>　免費寄放行李到入住</li></ul><b>Outlet 不去</b>（同物更貴又沒 UNIQLO／GU）",map:"セントシティ 小倉",img:"tanga"},
   {nm:"唐吉訶德 中洲店",nt:"24 小時、離飯店 5 分。藥妝/零食/伴手禮一次買，App 券＋護照折 5–7%",map:"ドン・キホーテ 中洲店",tag:"24h"},
   {nm:"天神地下街＋新天町商店街",nt:"天神核心逛街區，服飾、雜貨、名物蜂楽饅頭",map:"天神地下街",img:"tenjin"},
   {nm:"博多阪急＋マイング",nt:"博多站直結，阪急地下街美食＋マイング伴手禮（明太子、通饅頭、梅ヶ枝餅）",map:"博多阪急"},
@@ -305,15 +324,7 @@ const PLAY=[
   {nm:"那珂川水上巴士",nt:"福博であい橋上船，30 分夜遊 ¥1,500，坐船看中洲夜景",map:"福博であい橋"},
   {nm:"ベイサイドプレイス博多",nt:"海邊商場＋天然溫泉，博多港邊",map:"ベイサイドプレイス博多"},
  ]},
- {h:"購物・優惠（出示護照）",cat:"info",img:"sando",plain:true,html:`<ul>
-   <li><b>唐吉訶德</b>：LIVE JAPAN／FUN!JAPAN App 條碼＋護照，稅前 1 萬 5%／3 萬 7%（天神本店、中洲店都收）</li>
-   <li><b>藥妝 マツキヨ</b>：App 券＋護照，1 萬 3%／3 萬 5%</li>
-   <li><b>百貨護照 5%</b>：岩田屋（ANNEX 7F 領卡）、博多阪急（7 天無限次）、大丸（限化妝品手錶）</li>
-   <li><b>FUKUOKA BANCOUPON</b>：外幣兌換 ≥¥5,000 送 ¥1,000 天神／博多餐飲券（福岡銀行協辦）</li>
-   <li><b>DiDi 叫車</b>：福岡機場↔天神最高折 ¥1,000（回程在福岡市時用；去程你們直奔小倉）</li>
-   <li><b>免稅新制（11/1 起）＝先付含稅、出境才退</b>：詳見「實用 → 退稅」卡；折價券和免稅是兩套、可疊用</li>
-   <li><b>⚠️ Go! Fukuoka 住宿補助（¥3,000／人／晚）你們用不到</b>：官方明文排除福岡市＋北九州市，你們兩間飯店都在範圍外。</li>
- </ul>`},
+ {h:"購物・優惠（出示護照）",cat:"info",img:"sando",plain:true,html:`<table class="kv"><tr><th>唐吉訶德</th><td>App 條碼＋護照　稅前 1 萬 <b>5%</b>／3 萬 <b>7%</b><br>天神本店、中洲店都收</td></tr><tr><th>マツキヨ</th><td>App 券＋護照　1 萬 <b>3%</b>／3 萬 <b>5%</b></td></tr><tr><th>百貨 5%</th><td>岩田屋（ANNEX 7F 領卡）、博多阪急（7 天無限次）、大丸（限化妝品手錶）</td></tr><tr><th>換匯</th><td>兌換 ≥¥5,000 送 ¥1,000 BANCOUPON 餐飲券</td></tr><tr><th>DiDi</th><td>機場↔天神最高折 ¥1,000（回程在福岡市時用）</td></tr><tr><th>免稅</th><td>11/1 新制：先付含稅、出境才退。<b>折價券與免稅可疊用</b></td></tr><tr><th>⚠️ 用不到</th><td>Go! Fukuoka 住宿補助排除福岡市＋北九州市</td></tr></table>`},
 ];
 
 const JP=[
@@ -373,14 +384,7 @@ const JP=[
 ];
 
 const UTIL=[
- {h:"交通怎麼買",img:"subway",html:`<ul>
-   <li>一張 <b>IC 卡</b>走天下，<b>不買</b>周遊券／福岡悠遊卡</li>
-   <li><b>IC 卡＝兩人到福岡機場各買一張實體卡</b>（機場地鐵站賣 <b>はやかけん</b>，或到博多站買 SUGOCA，三張全國通用、功能一樣不用挑）。¥2,000（含 ¥500 可退押金）、現金儲值、便利商店也能儲。（iPhone 15/16 那位若想免押金，也可改用 Apple 錢包 Mobile Suica）</li>
-   <li>博多⇄小倉：<b>特急ソニック</b>（不坐新幹線，大行李好放）</li>
-   <li>D2 過海峽：<b>關門汽船</b> 唐戶→門司港 ¥400、5 分、每 20 分一班</li>
-   <li>太宰府：刷 IC 來回 ¥780；或「太宰府散策きっぷ ¥1,000」（附梅ヶ枝餅，差約 ¥90）</li>
-   <li>地下鐵同日坐 3 趟以上才買 ¥640 一日券；小倉→下關不能刷 IC，買 ¥340 紙票</li>
- </ul>
+ {h:"交通怎麼買",img:"subway",html:`<table class="kv"><tr><th>IC 卡</th><td>一張走天下，<b>不買</b>周遊券。機場地鐵站買 はやかけん／博多站 SUGOCA，¥2,000（含 ¥500 可退押金），現金儲值</td></tr><tr><th>博多⇄小倉</th><td><b>特急ソニック</b>（不坐新幹線，大行李好放）</td></tr><tr><th>D2 過海</th><td>關門汽船 唐戶→門司港　¥400・5 分・每 20 分一班</td></tr><tr><th>太宰府</th><td>刷 IC 來回 ¥780（散策きっぷ只差 ¥90，不用買）</td></tr><tr><th>下關</th><td>小倉→下關<b>不能刷 IC</b>，買 ¥340 紙票</td></tr><tr><th>一日券</th><td>地下鐵同日 3 趟以上才划算（¥640）</td></tr></table>
  <p><a class="btn map big" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1">開 Google Maps 路線</a>
  <a class="btn big" target="_blank" rel="noopener" href="https://www.google.com/search?q=福岡+天氣+預報">查天氣</a></p>
  <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px">官方時刻表（這趟主要是 <b>JR九州</b>，只有下關那段是 JR西日本）。<b>D2 11/14 六・D3 11/15 日是週末→切「土休日」時刻</b>；出發前再用官網／Google 地圖確認。</p>
@@ -390,25 +394,9 @@ const UTIL=[
  <a class="btn" target="_blank" rel="noopener" href="https://www.jr-odekake.net/railroad/mydia/">JR西日本(下關)</a>
  <a class="btn" target="_blank" rel="noopener" href="https://jik.nishitetsu.jp/">西鉄 時刻・経路</a>
  </div>`},
- {h:"退稅（2026/11/1 新制・先付後退）",img:"sando",html:`<ul>
-   <li><b>新制＝先付含稅、出境才退</b>：結帳付含稅全額，11/17 到<b>福岡空港海關機台掃護照確認</b>後退消費稅（稅前滿 ¥5,000；已取消一般/消耗品區分、無上限、不用密封袋；90 天內出境）。</li>
-   <li><b>退稅品隨身、先過海關確認再托運</b>；<b>同一張收據少一件，整張不能退</b>。</li>
-   <li><b>想純現金、不登記信用卡</b>：現金退是官方選項，但<b>看各店退稅業者</b> → 結帳前問「<b>現金で返金できますか</b>」，能就登記現金、不用給卡。<b>不用為退稅裝那些 App。</b></li>
-   <li><b>手續費挑 0% 的店</b>：唐吉訶德、Bic Camera 0%；杉藥局 1.6%、駿河屋 4%。</li>
-   <li>嫌麻煩 → <b>不辦退稅照樣能買</b>，只是少省約 10%，但零資安風險、零機場手續。</li>
- </ul>`},
- {h:"換匯・領錢（現金／提款）",img:"yen",html:`<ul>
-   <li><b>主線＝現金為主＋信用卡刷卡備援</b>：<b>✅ 日幣已換足、不需再換</b>；只要確認信用卡「國外刷卡」有開，<b>提款不用特地去開</b>（留作最後手段參考）。</li>
-   <li><b>出發前（桃園機場）</b>：臨櫃換現金約到 <b>22:00</b>，匯率比市區差 → 最好白天先在市區銀行換好；之後只剩 ATM（他行帳戶要有外幣存款才能取）。</li>
-   <li><b>不夠用・第二保險（免綁卡、零資安顧慮）</b>：帶<b>台幣現鈔</b>到 <b>福岡機場國際線航廈 1F／3F・福岡銀行櫃台</b>直接換日幣，全年無休（平日 08–21、假日 09–19）；市區另有<b>大丸福岡天神店自動兌換機</b>收台幣。</li>
-   <li><b>最後手段：海外提款（備而不用）</b>：現金＋刷卡都不夠才用 7-11（Seven Bank）ATM <b>插卡提領</b>（⚠️ 7-11 不能用台幣現鈔換）。真要用得先臨櫃開（DAWHO 客服 02-2528-7776）＋設 <b>4 位數</b>國外密碼；每筆≈2萬／日12萬台幣、機台可能收幾百日圓；<b>無自動定時關→回國後自己關</b>。</li>
- </ul>`},
- {h:"好用 App ＋ 省錢撇步",img:"subway",html:`<ul>
-   <li><b>KuliKuli（翻譯）</b>：拍菜單／藥妝即翻、<b>顯示過敏原</b>、手寫字也能翻、神社籤文翻白話、收據掃描整理。App Store 4.3★。</li>
-   <li><b>Tabelog（食べログ）</b>：日本在地找餐廳、看評價、訂位。</li>
-   <li><b>ecbo cloak（寄物備案）</b>：臨時寄行李、¥700／行李箱／天、可預約、有跟 7-11 合作。飯店能寄行李多半用不到，<b>D5 不想回飯店時</b>的備案。</li>
-   <li><b>💰 超市省錢</b>：傍晚 <b>19:00–20:00 後</b>便當常貼「<b>半額</b>／30%引」，當宵夜配啤酒超划算（省錢團必殺）。</li>
- </ul>`},
+ {h:"退稅（2026/11/1 新制・先付後退）",img:"sando",html:`<table class="kv"><tr><th>新制</th><td>先付含稅、出境才退。稅前滿 ¥5,000；已取消一般／消耗品區分、無上限、不用密封袋；90 天內出境</td></tr><tr><th>🔴 順序</th><td><b>退稅品隨身</b> → 福岡空港 3F J～M 櫃台前 KIOSK 掃護照 → <b>才托運</b></td></tr><tr><th>整張算</th><td>同一張收據少一件，<b>整張不能退</b></td></tr><tr><th>想退現金</th><td>結帳前問「<b>現金で返金できますか</b>」，能就登記現金，不用給卡</td></tr><tr><th>0% 手續費</th><td>唐吉訶德、Bic Camera　｜　杉藥局 1.6%、駿河屋 4%</td></tr><tr><th>嫌麻煩</th><td>不辦也能買，只少省約 10%，零手續零風險</td></tr></table>`},
+ {h:"換匯・領錢（現金／提款）",img:"yen",html:`<table class="kv"><tr><th>主線</th><td><b>✅ 日幣已換足、不需再換</b>。只要確認信用卡「國外刷卡」有開</td></tr><tr><th>桃園機場</th><td>臨櫃換現金約到 <b>22:00</b>，匯率比市區差</td></tr><tr><th>第二保險</th><td>台幣現鈔 → <b>福岡機場國際線 1F／3F 福岡銀行櫃台</b>（平日 08–21、假日 09–19）<br>市區：大丸福岡天神店自動兌換機</td></tr><tr><th>最後手段</th><td>7-11 ATM <b>插卡提領</b>（⚠️ 不能用台幣現鈔換）<br>每筆≈2萬／日12萬台幣 ｜ 無自動關，<b>回國後自己關</b></td></tr></table>`},
+ {h:"好用 App ＋ 省錢撇步",img:"subway",html:`<div class="lst"><div class='it first'><div class='n'><b>KuliKuli</b><i>翻譯</i></div><div class='m'>拍菜單／藥妝即翻 ｜ <b>顯示過敏原</b> ｜ 手寫字也能翻</div></div><div class='it'><div class='n'><b>Tabelog 食べログ</b><i>找店</i></div><div class='m'>在地評價、訂位</div></div><div class='it'><div class='n'><b>ecbo cloak</b><i>¥700／天</i></div><div class='m'>臨時寄行李 ｜ 飯店能寄多半用不到 ｜ <b>D5 備案</b></div></div></div><p class="note">💰 <b>超市省錢</b>：傍晚 19:00–20:00 後便當常貼「半額／30%引」，當宵夜配啤酒最划算。</p>`},
  {h:"Visit Japan Web（入境必填）",img:"airport",html:`<p>入境審查＋海關現在是<b>一個整合 QR</b>（2024 起已合併，不再是兩個）。<b>兩人各自一個帳號</b>（朋友非家族不能共用）。<b>之前註冊過的帳號還在</b>（最終登入起 1 年半才會刪、護照資料會留著）→ 只要<b>新增這次的入境預定</b>、重新顯示 QR 即可。出發前填好、<b>截圖存手機</b>。</p>
    <div class="step"><div class="n">1</div><div>登入舊帳號（或新註冊 email＋密碼）；沒有 App，只能用瀏覽器</div></div>
    <div class="step"><div class="n">2</div><div>確認本人資料：護照號碼、英文姓名、生日（跟護照一字不差）</div></div>
@@ -429,7 +417,7 @@ const UTIL=[
    <div style="margin-top:10px"><b>🆘 備用 eSIM（旅伴 S24，平常別碰）</b></div>
    <div class="step"><div class="n">!</div><div><b>平常別掃</b>；實體卡收訊不行才掃：設定 → 連線 → SIM 卡管理員 → 新增 eSIM → 掃 QR → 設數據 → 開漫遊</div></div>`},
  {h:"日文速成（分場景・- 分音）",img:"izakaya",jp:true},
- {h:"NG 禁忌",img:"shofukuji",html:`<ul>
+ {h:"NG 禁忌",img:"shofukuji",html:`<ul class="bul">
    <li><b>護照隨身</b>：沒帶最高罰 ¥10 萬，手機拍照備份</li>
    <li>天神／博多站周邊<b>路上禁煙</b>，要到喫煙所</li>
    <li>溫泉：先洗再泡、毛巾不入池、<b>浴衣左襟在上</b></li>
@@ -448,42 +436,59 @@ const UTIL=[
    <li>警察 <a class="btn tel" href="tel:110" data-tel="110">110</a>　救護・消防 <a class="btn tel" href="tel:119" data-tel="119">119</a></li>
    <li>Japan Visitor Hotline（中文 24h）<a class="btn tel" href="tel:+815038162787" data-tel="050-3816-2787">050-3816-2787</a></li>
  </ul>`},
- {h:"費用（每人・整數）",img:"yen",html:`<ul>
-   <li>飛機 NT$2萬 ＋ 住宿四晚 NT$1.1萬 ＋ 消費娛樂 NT$1.1萬 ＝ <b>每人約 NT$4.5萬</b></li>
-   <li>住宿兩間四晚 ¥99,200（現地付款）</li>
-   <li>飯店掛訂房人名下→你先付；同伴把飛機＋住宿共 <b>NT$31,000</b> 給你，消費娛樂各自換匯自備</li>
-   <li>✅ 日幣已換足；真的不夠再去福岡銀行櫃台換，提款當最後手段</li>
- </ul>`},
+ {h:"費用（每人・整數）",img:"yen",html:`<table class="kv"><tr><th>每人</th><td>飛機 2萬 ＋ 住宿四晚 1.1萬 ＋ 消費娛樂 1.1萬 ＝ <b>約 NT$4.5萬</b></td></tr><tr><th>住宿</th><td>兩間四晚 <b>¥99,200</b>（現地付款）</td></tr><tr><th>分帳</th><td>飯店掛你名下→你先付；同伴給 <b>NT$31,000</b>（飛機＋住宿）</td></tr><tr><th>日幣</th><td>✅ 已換足。真不夠再去福岡銀行櫃台換</td></tr></table>`},
 {h:"照片來源（CC 授權）",img:"fknight",credits:true}];
 
 const CHK=[
- {g:"行程前確認（規劃・預訂・付款）",items:[
-  "旅平險＋不便險（線上投保，含誤點／行李）",
-  "✅ 日幣已換足、不需再換；確認信用卡「國外刷卡」有開即可（提款備而不用、不特地開）",
-  "🍲 餐廳訂位（只有兩家要訂）：D2 もつ鍋 田しゅう（ぐるなび／Retty 網路訂）、D3 博多華味鳥 中洲本店（官網 Toreta 網路訂）→ 線上訂完即可，不必開國際電話",
-  "費用每人約 NT$4.5萬：飛機2萬＋住宿四晚1.1萬＋消費娛樂1.1萬；住宿已確認 ¥99,200（兩間四晚・現地付款）",
-  "飯店掛訂房人名下→你先付；同伴把飛機＋住宿共 NT$31,000 給你，消費娛樂各自換匯自備",
-  "換匯各自自行去換；永豐外幣ATM免手續費、只吐萬元鈔",
-  "不夠用第二保險：台幣現鈔→福岡機場福岡銀行櫃台直接換（免綁卡）；7-11不能換現鈔只能插卡提領",
-  "🔴 eSIM 已下單、QR 存好：Fastmove【掃了就算第 1 天】→ 一定要 11/13 當天出門前才掃，11/12 在旅店千萬別先裝，否則白白少一天",
-  "Visit Japan Web：各自一個帳號，填好入境＋海關 QR、截圖存手機",
-  "相機：已帶 DJI Osmo Action 5 Pro（出發前充飽約 1 小時）。⚠️ 電池與充電盒只能隨身、不可托運；IT 航班機上全程禁用行動電源",
-  "虎航線上報到（起飛前 48h 開）"
+ {g:"① 證件・保險",items:[
+  "護照：效期夠、有空白頁、拍照備份",
+  "旅平險＋不便險（含誤點／行李）",
+  "Visit Japan Web：各自帳號，QR 截圖存手機",
+  "虎航線上報到（起飛前 48 小時開）",
+  "兩間飯店預約番號存手機",
  ]},
- {g:"出發前確認（打包・出發當天・機場）",items:[
-  "護照隨身＋拍照備份（已回來、效期夠、有空白頁）",
-  "eSIM／實體卡：11/13 當天才掃 QR／插卡，別提早",
-  "備用 eSIM QR 先別掃，旅伴實體卡收訊不行再給他 S24 掃",
-  "飯店預約番號存手機／印出",
-  "現金分裝；花得差不多→用 7-11 ATM 補（記得先開海外提款）",
-  "11/12 睡 T1 過夜（免費・24h）：白天先在市區把日圓換好，傍晚再進 T1",
-  "到 T1 交通：機捷末班約 23–24 點，或國光 1819（24h・凌晨 40–60 分一班）",
-  "同伴約凌晨 2 點到＋他有託運→先在非管制區北側長椅會合；你只有手提可先線上報到",
-  "虎航櫃台 04:15 開→06:00 關（距 06:45 起飛 45 分）＝託運完直接安檢，別拖",
-  "過夜帶：外套／薄毯（冷氣超冷）＋頸枕＋眼罩耳塞；B1 有 24h 7-11",
-  "行動電源（隨身不可託運）＋充電線",
-  "常備藥（原包裝）"
- ]}
+ {g:"② 錢",items:[
+  "✅ 日幣已換足，不需再換",
+  "確認信用卡「國外刷卡」有開",
+  "現金分裝，別全放同一個口袋",
+  "不夠時：福岡機場 福岡銀行櫃台（台幣現鈔直接換）",
+  "最後手段：7-11 ATM 插卡提領",
+ ]},
+ {g:"③ 網路（時機最重要）",items:[
+  "🔴 eSIM 一定要 11/13 當天出門前才掃",
+  "11/12 別先裝——掃了就算第 1 天，會少一天",
+  "備用 eSIM QR 先別掃",
+  "旅伴：實體卡、退卡針、說明書帶著",
+  "旅伴先下載離線地圖（福岡／北九州／下關）",
+ ]},
+ {g:"④ 訂位（只有兩家要訂）",items:[
+  "D2 もつ鍋 田しゅう：ぐるなび／Retty 網路訂",
+  "D3 博多華味鳥 中洲本店：官網 Toreta 網路訂",
+  "其餘免訂，不必開國際電話",
+ ]},
+ {g:"⑤ 電子・藥品",items:[
+  "相機 DJI Osmo Action 5 Pro 充飽（約 1 小時）",
+  "⚠️ 電池、充電盒只能隨身，不可托運",
+  "行動電源＋充電線（機上全程禁用）",
+  "記憶卡 256GB",
+  "常備藥（原包裝）＋益生菌",
+  "插頭不用轉接（日本跟台灣一樣）",
+ ]},
+ {g:"⑥ 衣物・隨身",items:[
+  "薄外套（機場冷氣強、落地到買羽絨前）",
+  "內衣 ×2、內褲 ×5、襪子 ×5",
+  "外衣外褲到小倉 D1 買，不用帶",
+  "折傘到日本買（D2／D3 降雨 90%）",
+  "夾鏈袋（兼液體袋：≤100ml、1 公升、每人 1 袋）",
+  "塑膠袋裝髒衣",
+ ]},
+ {g:"⑦ 出發當天（11/12 → 11/13）",items:[
+  "白天先在市區把日圓換好",
+  "22:00 前到機捷 A1（松山站 → 北門 → 走連通道）",
+  "搭 23:00 末班直達 → T1 過夜",
+  "虎航櫃台 04:15 開、06:00 關，託運完直接安檢",
+  "外套當毯子；B1 有 24h 7-11",
+ ]},
 ];
 
 /* ---------- 工具 ---------- */
@@ -509,7 +514,7 @@ function renderHome(){
  ["d1","d2","d3","d4","d5"].forEach(id=>{const d=DAYS.find(x=>x.id===id);const b=el("button","qbtn");b.type="button";b.innerHTML=`<b>${d.label}　${esc(d.date.split(" ")[0])}</b><span>${esc(d.title)}</span>`;b.addEventListener("click",()=>show(id));quick.appendChild(b);});
  m.appendChild(quick);
  const deal=el("div","rain");deal.style.marginBottom="14px";deal.style.borderLeftColor="var(--amber)";
- deal.innerHTML=`<div class="rbody"><h4 style="color:var(--amber)">💴 優惠備忘</h4><p style="font-size:13.5px">唐吉訶德 App＋護照折 5–7%｜百貨出示護照 5%｜滿 ¥5,000 護照登錄免稅｜外幣兌換送 BANCOUPON 餐飲券。<b>Go! Fukuoka 住宿補助你們用不到</b>（排除福岡市＋北九州市）。完整清單見「吃買玩 → 購物・優惠」。</p></div>`;
+ deal.innerHTML=`<div class="rbody"><h4 style="color:var(--amber)">💴 優惠備忘</h4><ul class="bul"><li><b>唐吉訶德</b>　App＋護照折 5–7%</li><li><b>百貨</b>　出示護照折 5%</li><li><b>免稅</b>　滿 ¥5,000 護照登錄</li><li><b>換匯</b>　送 BANCOUPON 餐飲券</li><li><b>住宿補助</b>　你們用不到（排除福岡市＋北九州市）</li></ul><p class="note">完整清單見「吃買玩 → 購物・優惠」</p></div>`;
  m.appendChild(deal);
  const share=el("div","share");
  share.innerHTML=`<a class="btn trn big" target="_blank" rel="noopener" href="https://line.me/R/msg/text/?${encodeURIComponent("九州行動手冊 "+location.href)}">${SVG.info} 用 LINE 分享給旅伴</a><a class="btn big" target="_blank" rel="noopener" href="https://www.google.com/search?q=福岡+天氣+預報">查天氣</a>`;
@@ -524,11 +529,19 @@ function renderDay(d){
  for(const it of d.items){
    const li=el("li");
    const feat=(it.img&&typeof PHOTOS!=="undefined"&&PHOTOS[it.img])?`<div class="feat"><img src="${PHOTOS[it.img]}" alt=""></div>`:"";
-   li.innerHTML=iconTile(it.c)+`<div class="cell">${feat}<div class="t">${esc(it.t)}</div><div class="w">${esc(it.w)}</div>${(it.map||it.tel)?actBtns(it):""}</div>`;
+   li.innerHTML=iconTile(it.c)+`<div class="cell">${feat}<div class="t">${esc(it.t)}</div><div class="w">${esc(it.w)}</div>${it.d?`<div class="wd">${it.d}</div>`:""}${(it.map||it.tel)?actBtns(it):""}</div>`;
    ol.appendChild(li);
  }
  m.appendChild(ol);
  return m;
+}
+function extraCard(r){
+ const c=el("div","rain ex");
+ let btns="";
+ if(r.map)btns+=`<a class="btn map" target="_blank" rel="noopener" href="${dirUrl(r.map)}">${SVG.map} 導航</a><a class="btn trn" target="_blank" rel="noopener" href="${dirUrl(r.map)}&travelmode=transit">${SVG.transit} 電車</a>`;
+ if(r.tel)btns+=`<a class="btn tel" href="tel:${telIntl(r.tel)}" data-tel="${esc(r.tel)}">${SVG.phone} ${esc(r.tel)}</a>`;
+ c.innerHTML=(r.img&&PHOTOS[r.img]?`<img class="rthumb" src="${PHOTOS[r.img]}" alt="">`:"")+`<div class="rbody"><h4>${esc(r.h)}${r.tag?` <span class="tag" style="background:var(--ambt);color:var(--amber)">${esc(r.tag)}</span>`:""}</h4><p>${r.text}</p>${btns?`<div class="acts">${btns}</div>`:""}</div>`;
+ return c;
 }
 function renderRain(){
  const m=el("div");m.innerHTML=sectionBanner("canal","雨天備案","下雨也不怕：室內替代方案");
@@ -536,14 +549,7 @@ function renderRain(){
  for(const r of RAIN){const c=el("div","rain");c.innerHTML=(r.img&&PHOTOS[r.img]?`<img class="rthumb" src="${PHOTOS[r.img]}" alt="">`:"")+`<div class="rbody"><h4>${esc(r.date)}</h4><p>${r.text}</p></div>`;m.appendChild(c);}
  const eh=el("div","sechead");eh.innerHTML='<h3 class="sec">🆕 機動加碼・社群新熱點</h3>';m.appendChild(eh);
  m.appendChild(el("p","note","2026 檔期多數已定案（見下方 ✅／❌／❓）；一期一食 11/14–15、耶誕市集已確定，小倉點燈與太宰府紅葉點燈官方尚未公布，出發前再追一次。"));
- for(const r of EXTRA){
-   const c=el("div","rain ex");
-   let btns="";
-   if(r.map)btns+=`<a class="btn map" target="_blank" rel="noopener" href="${dirUrl(r.map)}">${SVG.map} 導航</a><a class="btn trn" target="_blank" rel="noopener" href="${dirUrl(r.map)}&travelmode=transit">${SVG.transit} 電車</a>`;
-   if(r.tel)btns+=`<a class="btn tel" href="tel:${telIntl(r.tel)}" data-tel="${esc(r.tel)}">${SVG.phone} ${esc(r.tel)}</a>`;
-   c.innerHTML=(r.img&&PHOTOS[r.img]?`<img class="rthumb" src="${PHOTOS[r.img]}" alt="">`:"")+`<div class="rbody"><h4>${esc(r.h)}${r.tag?` <span class="tag" style="background:var(--ambt);color:var(--amber)">${esc(r.tag)}</span>`:""}</h4><p>${r.text}</p>${btns?`<div class="acts">${btns}</div>`:""}</div>`;
-   m.appendChild(c);
- }
+ for(const r of EXTRA){if(r.sec==="eat")continue;m.appendChild(extraCard(r));}
  return m;
 }
 function renderPlay(){
@@ -554,10 +560,12 @@ function renderPlay(){
    for(const it of g.items){
      const card=el("div","plcard");
      const pf="";
-     card.innerHTML=iconTile(g.cat)+`<div class="cell">${pf}<div class="nm">${esc(it.nm)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div><div class="nt">${esc(it.nt)}</div><div class="acts"><a class="btn map" target="_blank" rel="noopener" href="${dirUrl(it.map)}">${SVG.map} 導航</a></div></div>`;
+     card.innerHTML=iconTile(g.cat)+`<div class="cell">${pf}<div class="nm">${esc(it.nm)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div><div class="nt">${it.nt}</div><div class="acts"><a class="btn map" target="_blank" rel="noopener" href="${dirUrl(it.map)}">${SVG.map} 導航</a></div></div>`;
      m.appendChild(card);
    }
  }
+ const eh=el("div","sechead");eh.innerHTML='<h3 class="sec">🍜 吃・買（在地查證精選）</h3>';m.appendChild(eh);
+ for(const r of EXTRA){if(r.sec==="eat")m.appendChild(extraCard(r));}
  return m;
 }
 function renderUtil(){
@@ -574,13 +582,13 @@ function renderUtil(){
 }
 function renderChk(){
  const m=el("div");m.innerHTML=sectionBanner("airport","清單","行程前先辦・出發前再備（打勾存這支手機）");
- m.appendChild(el("p","note","打勾會記在這支手機（換手機或清資料會消失）。分兩段：上面規劃預訂、下面打包當天。"));
+ m.appendChild(el("p","note","打勾會記在這支手機（換手機或清資料會消失）。分七段，由前往後辦。"));
  let saved={};try{saved=JSON.parse(localStorage.getItem("kyushu_chk")||"{}");}catch(e){}
  let i=0;
  for(const grp of CHK){
    const gh=el("div","sechead");gh.innerHTML=`<h3 class="sec">${esc(grp.g)}</h3>`;m.appendChild(gh);
    const ul=el("ul","chk");
-   for(const t of grp.items){const idx=i++;const li=el("li"),lab=el("label"),cb=el("input");cb.type="checkbox";cb.checked=!!saved[idx];
+   for(const t of grp.items){i++;const idx="k"+[...t].reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),7);const li=el("li"),lab=el("label"),cb=el("input");cb.type="checkbox";cb.checked=!!saved[idx];
      cb.addEventListener("change",()=>{let s={};try{s=JSON.parse(localStorage.getItem("kyushu_chk")||"{}");}catch(e){}s[idx]=cb.checked;try{localStorage.setItem("kyushu_chk",JSON.stringify(s));}catch(e){}});
      lab.appendChild(cb);lab.appendChild(el("span",null,esc(t)));li.appendChild(lab);ul.appendChild(li);}
    m.appendChild(ul);
@@ -601,6 +609,10 @@ const DAYPILLS=[...DAYS.map(d=>[d.id,d.label,d.date.split(" ")[0]]),["rain","備
 const bottomEl=document.getElementById("bottom"),subEl=document.getElementById("sub"),mainEl=document.getElementById("main");
 let curDay="d1";
 function isSec(id){return id==="home"||id==="play"||id==="util"||id==="chk";}
+function syncSubTop(){const h=document.querySelector("header.top");if(!h)return;
+ document.documentElement.style.setProperty("--subtop",Math.round(h.getBoundingClientRect().height)+"px");}
+try{addEventListener("load",syncSubTop);addEventListener("resize",syncSubTop);addEventListener("orientationchange",syncSubTop);
+ const _h=document.querySelector("header.top");if(window.ResizeObserver&&_h)new ResizeObserver(syncSubTop).observe(_h);}catch(e){}
 function renderMain(id){return id==="home"?renderHome():id==="play"?renderPlay():id==="util"?renderUtil():id==="chk"?renderChk():id==="rain"?renderRain():renderDay(DAYS.find(x=>x.id===id)||DAYS[0]);}
 function show(id){
  const sec=isSec(id)?id:"trip";
